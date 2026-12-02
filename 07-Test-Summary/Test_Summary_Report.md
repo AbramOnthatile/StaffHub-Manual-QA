@@ -10,7 +10,7 @@
 
 The test plan, scenarios, source-informed cases, execution workbook, defect template, evidence instructions, and local/dev Postman collection have been prepared. No functional test case has been executed for this QA project.
 
-The public `AbramOnthatile/StaffHub` repository was inspected and contains only `README.md` with the heading `# StaffHub`; the deployed URL `https://staffhub-nine.vercel.app/` displayed a Vercel `404: NOT_FOUND`. The separate local workspace contains untracked React/Vite and Django REST Framework/SQLite source, but the owner has not confirmed that it corresponds to the repository or deployment. The 404 is recorded as an access blocker, not asserted as a confirmed application defect.
+The first inspection of `AbramOnthatile/StaffHub` found only `README.md`; backend and frontend source were subsequently pushed at commit `6c807fa`. The supplied URL `https://staffhub-nine.vercel.app/` returned Vercel `404: NOT_FOUND` after the push, so no deployed functional case was run and the deployed revision is not confirmed. The 404 is recorded as an access blocker, not asserted as a confirmed application defect.
 
 ## Execution totals
 
@@ -31,8 +31,8 @@ The defect log is empty. This means no defects have been reported/confirmed in t
 ## Readiness blockers
 
 1. Provide a reachable deployment or a confirmed local build of the intended SUT.
-2. Publish or otherwise provide the source revision so the local implementation can be reconciled with the deployed build.
-3. Confirm the post-create behavior: the supplied feature brief says refresh the directory; the inspected local client navigates to the created profile.
+2. Confirm whether the deployment corresponds to source commit `6c807fa`.
+3. Confirm the post-create behavior: the supplied feature brief says refresh the directory; the inspected client navigates to the created profile.
 4. Confirm a disposable database for CRUD/API tests.
 
 ## Conclusion

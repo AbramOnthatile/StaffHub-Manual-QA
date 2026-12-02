@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "64df90b2-4461-4058-9d29-a96c2604300b",
     "name": "StaffHub Local API QA",
-    "description": "Unexecuted manual API requests based on the untracked local Django REST Framework source. Use only against an isolated local/dev database. Do not point create/update/delete requests at production. Run Create before requests that use employeeId; Delete removes only the created disposable record.",
+    "description": "Unexecuted manual API requests based on StaffHub source commit 6c807fa (Django REST Framework). Use only against an isolated local/dev database. Do not point create/update/delete requests at production. Run Create before requests that use employeeId; Delete removes only the created disposable record.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

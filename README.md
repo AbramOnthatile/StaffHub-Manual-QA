@@ -6,12 +6,12 @@ Manual QA portfolio materials for the StaffHub employee-management application. 
 
 Inspected on 2026-12-02:
 
-- The public [`AbramOnthatile/StaffHub`](https://github.com/AbramOnthatile/StaffHub) repository contains only a README with the heading `# StaffHub`. It exposes no application source, API, or database.
-- The supplied deployment URL, <https://staffhub-nine.vercel.app/>, displayed Vercel `404: NOT_FOUND`. Functional testing of the deployed app was therefore blocked.
-- The local StaffHub workspace contains an untracked React/Vite frontend and Django REST Framework backend with SQLite. The suite's implementation notes are based on inspecting those local files, but there is no verified link between that uncommitted source and the public repository or deployed URL.
+- The first inspection of [`AbramOnthatile/StaffHub`](https://github.com/AbramOnthatile/StaffHub) found only a README. The backend and frontend were subsequently committed and pushed as [`6c807fa`](https://github.com/AbramOnthatile/StaffHub/commit/6c807fab448d878a4929ed5e11710d28b7c86735); the public source now exposes the React/Vite client and Django REST Framework/SQLite backend.
+- The supplied deployment URL, <https://staffhub-nine.vercel.app/>, returned Vercel `404: NOT_FOUND` during checks before and after the source push. The deployed app's features could not be functionally inspected.
+- The cases are based on source at commit `6c807fa` and the requirements supplied by the user. It remains unverified whether the failed deployment corresponds to that source revision.
 - Every planned test case is **Not Run**. No defect is asserted. The defect log starts empty.
 
-Treat the functional and API cases as source-informed plans pending confirmation that the local source is the intended SUT and a reachable, isolated test environment is available. Do not execute data-changing API cases against production.
+The functional and API cases are source-informed plans, not test results. Confirm a reachable, isolated test environment before execution. Do not execute data-changing API cases against production.
 
 ## Project layout
 

@@ -2,9 +2,9 @@
 
 ## Applicability and limitation
 
-The public StaffHub repository contains no backend source or API specification, and the deployed URL currently returns Vercel 404. The local, untracked source exposes Django REST Framework routes listed below. These cases and the Postman collection are intended for the local/dev implementation only, pending confirmation that it is the intended SUT. **No API collection request has been executed for this QA task.** Do not run mutation requests against production.
+The backend source was pushed to the public StaffHub repository at commit `6c807fa`; the supplied deployed URL still returns Vercel 404 and the deployed revision is unverified. The source exposes Django REST Framework routes listed below. These cases and the Postman collection are intended for a local/dev implementation built from that commit. **No API collection request has been executed for this QA task.** Do not run mutation requests against production.
 
-The inspected local API uses `http://127.0.0.1:8000/api`; list responses are paginated (10/page). Request fields and expected behavior follow the local `EmployeeSerializer`, `EmployeeViewSet`, and dashboard view.
+The source API uses `http://127.0.0.1:8000/api`; list responses are paginated (10/page). Request fields and expected behavior follow the `EmployeeSerializer`, `EmployeeViewSet`, and dashboard view in commit `6c807fa`.
 
 ## API case list
 
