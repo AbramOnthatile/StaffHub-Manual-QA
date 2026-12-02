@@ -45,21 +45,27 @@ The local build is the inspected source revision; this does not verify the curre
 - Search by employee number returned the record. A combined first-name, department, and ACTIVE filter returned it; selecting INACTIVE returned no match before the edit and returned it after the status was changed to INACTIVE. The no-match message was “Try adjusting your search or filters.”
 - The profile delete confirmation named the employee and employee number and warned that deletion cannot be undone. Dismissing it left the profile available; confirming it showed a success notification and returned to the empty directory. Final API count was zero.
 - A nonexistent profile route displayed “No Employee matches the given query.” The empty dashboard showed zero employee/active/inactive/department totals and the no-employees/recent-statistics messages.
-- These earlier exploratory checks are separate from the formal case results below. Four genuine screenshots of exploratory states are in `06-Test-Evidence/evidence/`; they are not evidence for a formal case pass.
+- These earlier exploratory checks are separate from the formal case results below. Four genuine exploratory screenshots are in `06-Test-Evidence/evidence/`; they are not evidence for a formal case pass. Seven additional screenshots were captured after the initial run as supplemental illustrations. Twenty-two more screenshots were captured during the continuation run. See the [evidence guide](../06-Test-Evidence/README.md).
 
-## Formal local execution — 2026-12-02
+## Initial formal local execution — 2026-12-02
 
-- **Result:** 28/50 UI cases passed; 22 UI cases remain Not Run. API-001–API-020 passed (20/20).
+- **Initial segment result (historical):** 28/50 UI cases passed; the other 22 were Not Run at that point. API-001–API-020 passed (20/20). The continuation report records final case status.
 - **Target:** local application built from source commit `6c807fa`; frontend `http://127.0.0.1:5173`, API `http://127.0.0.1:8000/api`.
 - **UI method:** VS Code integrated Chromium browser. Standalone Edge/Chrome and viewport-specific behavior were not tested.
 - **API method:** temporary Python standard-library HTTP runner; the Postman collection was not executed.
 - **Data safety:** the database was checked empty before test setup. Only generated fictional records were created. The run removed its own records and verified the final employee count was zero.
-- **Evidence:** detailed actual results are in [Execution_Run_2026-12-02.md](../04-Test-Execution/Execution_Run_2026-12-02.md). No screenshots were captured specifically for this run; existing screenshots in `../06-Test-Evidence/evidence/` remain exploratory.
-- **Defects:** none confirmed in executed cases; the defect log remains empty.
+- **Evidence:** this initial segment is documented in [Execution_Run_2026-12-02.md](../04-Test-Execution/Execution_Run_2026-12-02.md). Seven supplemental images were captured afterward for selected passed cases.
+- **Defects:** none confirmed during this initial segment.
+
+## Continued local execution — 2026-12-02
+
+- **Final result:** 49/50 UI cases passed; TC-049 failed. All 20 API cases passed. No cases remain Not Run.
+- **Evidence:** [Execution_Run_2026-12-02_Continuation.md](../04-Test-Execution/Execution_Run_2026-12-02_Continuation.md) records the continued results. The [evidence guide](../06-Test-Evidence/README.md) indexes 22 continuation screenshots plus two TC-050 dashboard follow-up captures.
+- **Defect:** DEF-001 records clipped content at 390 × 844; the local database was empty after cleanup.
 
 ## Remaining execution
 
-1. Execute the 22 remaining UI cases in the isolated local environment and keep them `Not Run` until completed.
+1. Retest TC-049 and DEF-001 after the responsive layout is corrected.
 2. Verify the intended source revision and repeat browser certification in standalone Edge/Chrome if those are target browsers.
 3. Re-test the deployed application only after its 404 is resolved and its revision is confirmed.
 4. Run the Postman collection separately if Postman-specific collection validation is required.

@@ -10,7 +10,7 @@ The user supplied `https://staffhub-nine.vercel.app/`, the public source reposit
 
 The public source was inspected on 2026-12-02 at commit `6c807fa`, which includes the README, React/Vite frontend, and Django REST Framework/SQLite backend. The supplied deployment URL and same-origin API paths returned HTTP 404. A local development instance of commit `6c807fa` was available at `http://127.0.0.1:5173` with API base `http://127.0.0.1:8000/api`; its isolated SQLite database was empty at the end of exploratory inspection. Case design is based on the published source, observed local UI, and requirements supplied by the user. The deployed revision remains unverified.
 
-On 2026-12-02, 28 selected UI cases and all 20 API cases were executed against the local instance; see [Execution_Run_2026-12-02.md](../04-Test-Execution/Execution_Run_2026-12-02.md). The other 22 UI cases remain `Not Run`. Exploratory observations are separately identified in `Test_Environment.md`.
+On 2026-12-02, all 50 UI cases and all 20 API cases were executed against the local instance. Forty-nine UI cases and all API cases passed; TC-049 failed on mobile layout clipping. See the [initial execution report](../04-Test-Execution/Execution_Run_2026-12-02.md) and [continuation report](../04-Test-Execution/Execution_Run_2026-12-02_Continuation.md). No cases remain `Not Run`. Exploratory observations are separately identified in `Test_Environment.md`.
 
 ## 3. Objectives
 
@@ -64,7 +64,7 @@ Use synthetic names and reserved example email domains (for example, `example.co
 - Test strategy, scope/requirements traceability, environment/access notes.
 - Scenario inventory and 50 detailed planned manual cases.
 - Excel execution workbook with dropdowns, filters, formulas, and conditional formatting.
-- Empty defect log, report template, and evidence capture guide.
+- Defect log with confirmed DEF-001, report template, and evidence capture guide.
 - Source-informed API cases and a Postman collection for local/dev use.
 - Current test summary that distinguishes local exploratory inspection from formal test-case execution.
 

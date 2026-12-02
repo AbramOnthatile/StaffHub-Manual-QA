@@ -7,12 +7,16 @@
     "description": "Check the dashboard when the isolated database contains no employee records.",
     "preconditions": "Reachable test build; isolated database with zero employees.",
     "test_data": "No employee records.",
-    "steps": ["Open the dashboard.", "Wait for dashboard data loading to finish.", "Inspect all summary metrics and the recent-employee section."],
+    "steps": [
+      "Open the dashboard.",
+      "Wait for dashboard data loading to finish.",
+      "Inspect all summary metrics and the recent-employee section."
+    ],
     "expected_result": "Employee, active, inactive, and department counts show zero; a clear empty state is shown without a fabricated employee row.",
     "actual_result": "Dashboard showed 0 total, 0 active, 0 inactive, and 0 departments with the empty state.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-001_Dashboard-Empty_2026-12-02_1.png",
     "source_basis": "Local Dashboard.jsx and dashboard_stats view; deployment identity unconfirmed."
   },
   {
@@ -23,7 +27,11 @@
     "description": "Compare dashboard status totals against known synthetic employee records.",
     "preconditions": "Isolated database contains two ACTIVE and one INACTIVE employee.",
     "test_data": "3 synthetic records across both employment statuses.",
-    "steps": ["Record the expected status counts from the test data.", "Open or refresh the dashboard.", "Compare the active and inactive metrics with the seeded records."],
+    "steps": [
+      "Record the expected status counts from the test data.",
+      "Open or refresh the dashboard.",
+      "Compare the active and inactive metrics with the seeded records."
+    ],
     "expected_result": "Active count is 2 and inactive count is 1; total employees is 3.",
     "actual_result": "Dashboard showed 11 total employees: 8 active and 3 inactive.",
     "priority": "P1",
@@ -39,7 +47,11 @@
     "description": "Verify employees sharing a department do not inflate the department total.",
     "preconditions": "Isolated database has three employees in two distinct departments.",
     "test_data": "2 employees in Engineering; 1 in Operations.",
-    "steps": ["Seed the three synthetic records.", "Open or refresh the dashboard.", "Compare the department metric with the distinct department names."],
+    "steps": [
+      "Seed the three synthetic records.",
+      "Open or refresh the dashboard.",
+      "Compare the department metric with the distinct department names."
+    ],
     "expected_result": "Department total is 2, not 3.",
     "actual_result": "Dashboard showed 5 distinct departments for the 11 seeded records.",
     "priority": "P1",
@@ -55,7 +67,11 @@
     "description": "Check recent employee list size and order when more than five records exist.",
     "preconditions": "Isolated database contains at least six records with distinct creation times.",
     "test_data": "Six synthetic employees created in known order.",
-    "steps": ["Create six synthetic employee records.", "Open or refresh the dashboard.", "Count the recent rows and compare their relative creation order."],
+    "steps": [
+      "Create six synthetic employee records.",
+      "Open or refresh the dashboard.",
+      "Count the recent rows and compare their relative creation order."
+    ],
     "expected_result": "No more than five records appear, ordered from most recently created to older records.",
     "actual_result": "Dashboard showed the 5 most recent employees ordered by descending creation time.",
     "priority": "P2",
@@ -71,7 +87,11 @@
     "description": "Check the primary action presented when there are no employee records.",
     "preconditions": "Isolated database contains no employees.",
     "test_data": "No employee records.",
-    "steps": ["Open the dashboard.", "Wait until the empty state is visible.", "Activate the add-employee action."],
+    "steps": [
+      "Open the dashboard.",
+      "Wait until the empty state is visible.",
+      "Activate the add-employee action."
+    ],
     "expected_result": "A useful empty-state message is visible and the add action opens the employee creation form.",
     "actual_result": "Dashboard empty-state Add first employee action opened /employees/new.",
     "priority": "P2",
@@ -87,12 +107,16 @@
     "description": "Check dashboard feedback while the request is pending and when the backend is unreachable.",
     "preconditions": "Browser test build; ability to delay or stop the local API.",
     "test_data": "No employee changes.",
-    "steps": ["Load the dashboard with a delayed API response and observe the loading indicator.", "Stop or block the API and reload the dashboard.", "Read the visible error message."],
+    "steps": [
+      "Load the dashboard with a delayed API response and observe the loading indicator.",
+      "Stop or block the API and reload the dashboard.",
+      "Read the visible error message."
+    ],
     "expected_result": "Loading feedback is visible while pending; connection failure produces a visible, understandable error rather than false zero counts.",
-    "actual_result": "",
+    "actual_result": "Aborted dashboard requests displayed a connection error without false zero totals; delayed response displayed the loading message until completion.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-006_Dashboard-API-Failure_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-006_Dashboard-Loading_2026-12-02_1.png",
     "source_basis": "Local Dashboard.jsx and getApiErrorMessage service."
   },
   {
@@ -103,7 +127,11 @@
     "description": "Verify directory rows expose the core employee identity, role, hire date, and status values.",
     "preconditions": "At least one known synthetic employee exists.",
     "test_data": "Employee with unique number, email, phone, department, title, hire date, and status.",
-    "steps": ["Open Employees.", "Locate the seeded employee.", "Compare visible row values with the saved record."],
+    "steps": [
+      "Open Employees.",
+      "Locate the seeded employee.",
+      "Compare visible row values with the saved record."
+    ],
     "expected_result": "Employee number, full name, email, phone, department, job title, hire date, status, and actions are represented in the directory.",
     "actual_result": "Directory row showed employee number, name, email, phone, department, title, hire date, status, and View/Edit/Delete actions.",
     "priority": "P1",
@@ -119,7 +147,11 @@
     "description": "Check both supported employment statuses are clearly distinguishable in directory rows.",
     "preconditions": "One ACTIVE and one INACTIVE synthetic employee exist.",
     "test_data": "Two records with different statuses.",
-    "steps": ["Open the directory.", "Locate each seeded employee.", "Inspect each status label and badge."],
+    "steps": [
+      "Open the directory.",
+      "Locate each seeded employee.",
+      "Inspect each status label and badge."
+    ],
     "expected_result": "Each row displays the correct human-readable status; status is not inferred from unrelated fields.",
     "actual_result": "Active and inactive records displayed matching Active and Inactive labels.",
     "priority": "P2",
@@ -135,7 +167,11 @@
     "description": "Verify row actions target the selected employee rather than another record.",
     "preconditions": "At least two employees exist.",
     "test_data": "Select the second employee in the directory.",
-    "steps": ["Open Employees.", "Activate View for the selected row and note the employee.", "Return to the list and activate Edit on the same row."],
+    "steps": [
+      "Open Employees.",
+      "Activate View for the selected row and note the employee.",
+      "Return to the list and activate Edit on the same row."
+    ],
     "expected_result": "View and Edit open the selected employee's details and prefilled edit form respectively.",
     "actual_result": "Target row View opened its profile; Edit opened its prefilled form.",
     "priority": "P1",
@@ -151,7 +187,12 @@
     "description": "Find a record using a distinctive portion of its employee number.",
     "preconditions": "Target and non-target records exist.",
     "test_data": "Search using a unique substring of the target employee number.",
-    "steps": ["Open Employees.", "Enter the employee-number substring.", "Apply filters.", "Inspect the returned rows."],
+    "steps": [
+      "Open Employees.",
+      "Enter the employee-number substring.",
+      "Apply filters.",
+      "Inspect the returned rows."
+    ],
     "expected_result": "The matching employee appears and non-matching records do not appear in the filtered result.",
     "actual_result": "Unique employee-number search returned the target and excluded nonmatching records.",
     "priority": "P2",
@@ -167,7 +208,11 @@
     "description": "Find employees using a name term.",
     "preconditions": "At least one target and one non-target record exist.",
     "test_data": "Distinctive first- or last-name fragment.",
-    "steps": ["Enter a distinctive name fragment in search.", "Apply filters.", "Inspect returned employees."],
+    "steps": [
+      "Enter a distinctive name fragment in search.",
+      "Apply filters.",
+      "Inspect returned employees."
+    ],
     "expected_result": "Employees matching the name term appear; unrelated employees are excluded.",
     "actual_result": "Distinctive name search returned the target employee only.",
     "priority": "P2",
@@ -183,7 +228,12 @@
     "description": "Verify search covers the other fields declared searchable in the backend.",
     "preconditions": "Seed records with distinct email, phone, department, and job title values.",
     "test_data": "One unique search term for each supported field.",
-    "steps": ["Search by the target email and apply filters.", "Repeat with target phone number.", "Repeat with department.", "Repeat with job title."],
+    "steps": [
+      "Search by the target email and apply filters.",
+      "Repeat with target phone number.",
+      "Repeat with department.",
+      "Repeat with job title."
+    ],
     "expected_result": "Each search returns the record containing the term in the queried field.",
     "actual_result": "Search by email, phone, department, and job title returned matching employee records.",
     "priority": "P2",
@@ -199,7 +249,11 @@
     "description": "Check an unmatched query and recovery to the unfiltered directory.",
     "preconditions": "At least one employee exists.",
     "test_data": "A search string absent from all employee fields.",
-    "steps": ["Search for the unmatched string and apply.", "Observe the no-results message.", "Clear the query and apply again."],
+    "steps": [
+      "Search for the unmatched string and apply.",
+      "Observe the no-results message.",
+      "Clear the query and apply again."
+    ],
     "expected_result": "A clear no-results state appears for the unmatched term; clearing it restores the employee rows.",
     "actual_result": "Unmatched query showed No employees found; clearing the query restored directory results.",
     "priority": "P2",
@@ -215,7 +269,11 @@
     "description": "Verify the department filter returns only the selected exact department value.",
     "preconditions": "Employees exist in at least two departments.",
     "test_data": "Department value exactly matching one seeded department.",
-    "steps": ["Enter a department value.", "Apply filters.", "Inspect each returned row's department."],
+    "steps": [
+      "Enter a department value.",
+      "Apply filters.",
+      "Inspect each returned row's department."
+    ],
     "expected_result": "All returned rows have the exact requested department; records in other departments are excluded.",
     "actual_result": "Department filter returned only the two Quality Assurance records; other departments were excluded.",
     "priority": "P2",
@@ -231,7 +289,10 @@
     "description": "Check each supported status option independently.",
     "preconditions": "At least one ACTIVE and one INACTIVE employee exist.",
     "test_data": "Employment status ACTIVE, then INACTIVE.",
-    "steps": ["Select Active and apply filters; inspect results.", "Select Inactive and apply filters; inspect results."],
+    "steps": [
+      "Select Active and apply filters; inspect results.",
+      "Select Inactive and apply filters; inspect results."
+    ],
     "expected_result": "Each filter returns only rows whose status matches the selected value.",
     "actual_result": "Active filter returned 8 Active rows; Inactive filter returned 3 Inactive rows.",
     "priority": "P2",
@@ -247,7 +308,12 @@
     "description": "Verify simultaneous list criteria narrow results consistently.",
     "preconditions": "Seed records with overlapping and non-overlapping department/status/search values.",
     "test_data": "One record matching all criteria and decoys matching only subsets.",
-    "steps": ["Enter the matching search term.", "Set the target department and status.", "Apply filters.", "Compare returned rows with the seeded data."],
+    "steps": [
+      "Enter the matching search term.",
+      "Set the target department and status.",
+      "Apply filters.",
+      "Compare returned rows with the seeded data."
+    ],
     "expected_result": "Only records matching all active criteria appear.",
     "actual_result": "Combined search, department, and status filters returned only the matching active Quality Assurance record.",
     "priority": "P2",
@@ -263,7 +329,11 @@
     "description": "Check the configured page size at the first page boundary.",
     "preconditions": "At least eleven employee records exist.",
     "test_data": "Eleven synthetic employees.",
-    "steps": ["Open the directory with no filters.", "Count the first-page rows.", "Inspect the pagination count and Next control."],
+    "steps": [
+      "Open the directory with no filters.",
+      "Count the first-page rows.",
+      "Inspect the pagination count and Next control."
+    ],
     "expected_result": "The first page contains at most ten employees and indicates an additional page is available.",
     "actual_result": "Directory showed 10 rows on page 1 of 11 and enabled Next.",
     "priority": "P2",
@@ -279,7 +349,12 @@
     "description": "Verify page controls change the displayed records and return correctly.",
     "preconditions": "At least eleven employees exist with stable ordering.",
     "test_data": "Eleven or more synthetic records.",
-    "steps": ["Open page 1 and record visible employee numbers.", "Select Next.", "Verify page 2 and its rows.", "Select Previous."],
+    "steps": [
+      "Open page 1 and record visible employee numbers.",
+      "Select Next.",
+      "Verify page 2 and its rows.",
+      "Select Previous."
+    ],
     "expected_result": "Page 2 displays the next slice; Previous returns to page 1 without duplicating or losing records.",
     "actual_result": "Next opened page 2 with one row; Previous returned to page 1 with 10 rows.",
     "priority": "P2",
@@ -295,7 +370,12 @@
     "description": "Apply a filter from a later page and verify the result set does not remain on an invalid page.",
     "preconditions": "More than ten records exist; chosen filter returns one page or fewer.",
     "test_data": "Navigate to page 2, then apply a filter with a small result set.",
-    "steps": ["Navigate to page 2.", "Set a filter whose results fit on one page.", "Apply the filter.", "Inspect page indicator and results."],
+    "steps": [
+      "Navigate to page 2.",
+      "Set a filter whose results fit on one page.",
+      "Apply the filter.",
+      "Inspect page indicator and results."
+    ],
     "expected_result": "The results start at page 1 and show the filtered records rather than an empty stale page.",
     "actual_result": "Applying search from page 2 reset pagination to page 1 and showed the matching row.",
     "priority": "P2",
@@ -311,12 +391,18 @@
     "description": "Submit all required fields with valid, unique values.",
     "preconditions": "Create form and isolated backend are available; chosen values are unique.",
     "test_data": "Synthetic names; unique employee number/email; valid phone/department/title; past hire date; ACTIVE status.",
-    "steps": ["Open Add employee.", "Enter every required field.", "Select a valid status.", "Submit once.", "Inspect the confirmation and resulting page."],
+    "steps": [
+      "Open Add employee.",
+      "Enter every required field.",
+      "Select a valid status.",
+      "Submit once.",
+      "Inspect the confirmation and resulting page."
+    ],
     "expected_result": "A new record is persisted, a success notification appears, and the saved record is displayed. The local client currently navigates to the profile; confirm whether this is the intended behavior.",
     "actual_result": "Valid fictional employee was created; success notification appeared and its profile opened.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-020_Create-Employee-Success_2026-12-02_1.png",
     "source_basis": "Source-derived workflow; post-create navigation requirement not specified in the current request."
   },
   {
@@ -327,12 +413,17 @@
     "description": "Verify a successful create is retrieved from the persistent backend rather than client-only state.",
     "preconditions": "A synthetic employee has been successfully created in isolated test environment.",
     "test_data": "The newly created employee number.",
-    "steps": ["Note the created employee number.", "Reload the browser.", "Open the employee directory and search for the number.", "Open its profile."],
+    "steps": [
+      "Note the created employee number.",
+      "Reload the browser.",
+      "Open the employee directory and search for the number.",
+      "Open its profile."
+    ],
     "expected_result": "The same record and saved field values are returned after reload.",
     "actual_result": "Reloading the created employee profile retained the saved record.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-021_Persist-After-Reload_2026-12-02_1.png",
     "source_basis": "Local Axios API service and SQLite/Django source; persistence still requires execution."
   },
   {
@@ -343,12 +434,17 @@
     "description": "Verify the alternate allowed status can be selected and saved.",
     "preconditions": "Create form and isolated backend are available; unique test data is available.",
     "test_data": "Complete valid employee with employment_status INACTIVE.",
-    "steps": ["Open the create form.", "Enter valid required values.", "Select Inactive.", "Submit and open the saved profile."],
+    "steps": [
+      "Open the create form.",
+      "Enter valid required values.",
+      "Select Inactive.",
+      "Submit and open the saved profile."
+    ],
     "expected_result": "The record saves with INACTIVE status and the UI presents the matching inactive badge.",
-    "actual_result": "",
+    "actual_result": "Created QA-MORE-001 with Inactive status; profile displayed the Inactive badge.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-022_Employee-Inactive-Today-Hire-Date_2026-12-02_1.png",
     "source_basis": "Local Employee model choices and EmployeeForm.jsx."
   },
   {
@@ -359,12 +455,17 @@
     "description": "Verify each required text/date field is validated and no incomplete record is created.",
     "preconditions": "Create form is available in an isolated QA environment.",
     "test_data": "Leave employee_number, first_name, last_name, email, phone_number, department, job_title, and hire_date blank one at a time; employment_status remains at its default ACTIVE value.",
-    "steps": ["Open Add employee.", "Leave all eight required text/date fields empty, then repeat with one field blank and the other fields valid.", "Submit.", "Verify the field-level message and confirm no employee was created."],
+    "steps": [
+      "Open Add employee.",
+      "Leave all eight required text/date fields empty, then repeat with one field blank and the other fields valid.",
+      "Submit.",
+      "Verify the field-level message and confirm no employee was created."
+    ],
     "expected_result": "Each blank required text/date field is identified and submission is prevented; the status remains ACTIVE by default; no employee is created.",
     "actual_result": "Blank submit displayed required-field errors for all eight required text/date fields; status defaulted to Active.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-023_Required-Field-Validation_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx validation and Employee model status default."
   },
   {
@@ -375,12 +476,17 @@
     "description": "Verify client and backend reject an invalid email format.",
     "preconditions": "Create form and isolated backend are available.",
     "test_data": "Examples: `name-at-example.com`, `name@`, and `name example.com`.",
-    "steps": ["Enter otherwise valid employee values.", "Enter a malformed email.", "Submit.", "Inspect the field error and verify no record was saved."],
+    "steps": [
+      "Enter otherwise valid employee values.",
+      "Enter a malformed email.",
+      "Submit.",
+      "Inspect the field error and verify no record was saved."
+    ],
     "expected_result": "The invalid email is rejected with a clear email-specific message and no record is created.",
-    "actual_result": "",
+    "actual_result": "Malformed email not-an-email was rejected with ?Enter a valid email address.?; no employee was created.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-024_Invalid-Email_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx email check and Django EmailField."
   },
   {
@@ -391,12 +497,17 @@
     "description": "Attempt to create a different person using an existing employee number.",
     "preconditions": "Existing employee is present; isolated backend is available.",
     "test_data": "Existing employee number with otherwise unique valid fields.",
-    "steps": ["Open Add employee.", "Enter valid values except for the duplicate employee number.", "Submit.", "Inspect feedback and verify the existing record remains unchanged."],
+    "steps": [
+      "Open Add employee.",
+      "Enter valid values except for the duplicate employee number.",
+      "Submit.",
+      "Inspect feedback and verify the existing record remains unchanged."
+    ],
     "expected_result": "The backend rejects the duplicate with an employee-number-specific error; no duplicate is created.",
-    "actual_result": "",
+    "actual_result": "Duplicate employee number returned HTTP 400; the form displayed an employee-number-specific message and retained entered values.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-025_Duplicate-Employee-Number_2026-12-02_1.png",
     "source_basis": "Local Employee model unique constraint and DRF ModelSerializer."
   },
   {
@@ -407,12 +518,17 @@
     "description": "Attempt to create a different employee using an existing email.",
     "preconditions": "Existing employee is present; isolated backend is available.",
     "test_data": "Existing email with otherwise unique valid fields.",
-    "steps": ["Open Add employee.", "Enter valid values except for the duplicate email.", "Submit.", "Inspect feedback and verify the existing record remains unchanged."],
+    "steps": [
+      "Open Add employee.",
+      "Enter valid values except for the duplicate email.",
+      "Submit.",
+      "Inspect feedback and verify the existing record remains unchanged."
+    ],
     "expected_result": "The backend rejects the duplicate with an email-specific error; no duplicate is created.",
-    "actual_result": "",
+    "actual_result": "Duplicate email returned HTTP 400; the form displayed an email-specific message and retained entered values.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-026_Duplicate-Email_2026-12-02_1.png",
     "source_basis": "Local Employee model unique constraint and DRF ModelSerializer."
   },
   {
@@ -423,12 +539,17 @@
     "description": "Check the date boundary in both browser form and backend API.",
     "preconditions": "Create form/backend available; environment date recorded.",
     "test_data": "Tomorrow's date in the environment's local date context.",
-    "steps": ["Enter otherwise valid employee fields.", "Set hire date to tomorrow.", "Submit through UI.", "If possible, send equivalent request directly to local API."],
+    "steps": [
+      "Enter otherwise valid employee fields.",
+      "Set hire date to tomorrow.",
+      "Submit through UI.",
+      "If possible, send equivalent request directly to local API."
+    ],
     "expected_result": "Future date is rejected with a hire-date error and no record is created.",
-    "actual_result": "",
+    "actual_result": "Tomorrow?s hire date (2026-12-03) was rejected with ?Hire date cannot be in the future.?; no employee was created.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-027_Future-Hire-Date_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx max date and serializer validate_hire_date."
   },
   {
@@ -439,12 +560,17 @@
     "description": "Test the inclusive boundary at the current allowed date.",
     "preconditions": "Create form/backend available; local date/timezone recorded.",
     "test_data": "Today's date according to the test environment.",
-    "steps": ["Enter otherwise valid employee fields.", "Set hire date to today's date.", "Submit.", "Inspect saved hire date."],
+    "steps": [
+      "Enter otherwise valid employee fields.",
+      "Set hire date to today's date.",
+      "Submit.",
+      "Inspect saved hire date."
+    ],
     "expected_result": "Today's date is accepted and saved without a future-date error.",
-    "actual_result": "",
+    "actual_result": "Today?s hire date (2026-12-02) was accepted and displayed on the saved employee profile.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-022_Employee-Inactive-Today-Hire-Date_2026-12-02_1.png",
     "source_basis": "Local form and serializer compare date with current local date."
   },
   {
@@ -455,12 +581,17 @@
     "description": "Send an unsupported enum value directly to the local API because the UI select only exposes the allowed choices.",
     "preconditions": "Local API available in an isolated test environment.",
     "test_data": "employment_status = `ON_LEAVE`; all other fields valid and unique.",
-    "steps": ["Prepare a valid employee POST body.", "Replace status with an unsupported value.", "Send POST to `/api/employees/`.", "Inspect response and database."],
+    "steps": [
+      "Prepare a valid employee POST body.",
+      "Replace status with an unsupported value.",
+      "Send POST to `/api/employees/`.",
+      "Inspect response and database."
+    ],
     "expected_result": "HTTP 400 identifies employment_status; the invalid record is not persisted.",
-    "actual_result": "",
+    "actual_result": "POST with unsupported status SUSPENDED returned HTTP 400 with an employment_status error; no record was persisted.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local Employee.EmploymentStatus choices and serializer."
   },
   {
@@ -471,12 +602,17 @@
     "description": "Verify declared model/serializer maximum lengths accept the limit and reject values beyond it.",
     "preconditions": "Local API available in isolated test environment.",
     "test_data": "employee_number 20 characters; first/last 100; phone 30; department/job title 100; email no more than 254; repeat with one character over the applicable limit.",
-    "steps": ["Submit a record whose tested field is at its declared maximum.", "Verify the boundary value response.", "Submit another unique record with that field one character over.", "Inspect validation response and persistence."],
+    "steps": [
+      "Submit a record whose tested field is at its declared maximum.",
+      "Verify the boundary value response.",
+      "Submit another unique record with that field one character over.",
+      "Inspect validation response and persistence."
+    ],
     "expected_result": "Values within the declared limit are accepted; over-limit values are rejected with a field-specific 400 response.",
-    "actual_result": "",
+    "actual_result": "A 20-character employee number was accepted (HTTP 201); a 21-character value was rejected (HTTP 400, employee_number). The temporary accepted record was deleted and its detail returned 404.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local Employee model field max_length declarations; exact client behavior unverified."
   },
   {
@@ -487,12 +623,16 @@
     "description": "Verify backend validation is surfaced by the client when a duplicate passes browser-side checks.",
     "preconditions": "One existing employee; frontend connected to local API.",
     "test_data": "Duplicate email or employee number with otherwise valid form values.",
-    "steps": ["Enter a duplicate identifier/email and valid remaining fields.", "Submit the form.", "Inspect the field-level message and overall request feedback."],
+    "steps": [
+      "Enter a duplicate identifier/email and valid remaining fields.",
+      "Submit the form.",
+      "Inspect the field-level message and overall request feedback."
+    ],
     "expected_result": "The form displays the backend validation message; it does not report success or discard unrelated field values.",
-    "actual_result": "",
+    "actual_result": "Duplicate-number response displayed an overall request alert and a field-specific employee-number message; the create form remained available for correction.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-025_Duplicate-Employee-Number_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx apiErrorsToFormErrors and serializer."
   },
   {
@@ -503,12 +643,17 @@
     "description": "Verify create flow handles a backend network failure without a false success.",
     "preconditions": "Frontend available; API stopped or request blocked.",
     "test_data": "Complete valid synthetic employee values.",
-    "steps": ["Stop/block the local API.", "Complete the form with valid data.", "Submit.", "Inspect visible error and button state."],
+    "steps": [
+      "Stop/block the local API.",
+      "Complete the form with valid data.",
+      "Submit.",
+      "Inspect visible error and button state."
+    ],
     "expected_result": "A connection error is shown, success navigation/toast is not shown, and the user can retry when service returns.",
-    "actual_result": "",
+    "actual_result": "A locally aborted create request showed ?Could not connect to StaffHub. Check that the backend is running.? The form remained open without success feedback.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-032_Create-API-Failure_2026-12-02_1.png",
     "source_basis": "Local getApiErrorMessage and EmployeeForm.jsx."
   },
   {
@@ -519,7 +664,11 @@
     "description": "Compare profile details with the employee record returned by the API.",
     "preconditions": "Known synthetic employee exists.",
     "test_data": "Record with distinct values in all fields.",
-    "steps": ["Open the employee profile from the directory.", "Compare identifier, names, email, phone, department, title, date, and status with the saved record.", "Inspect created/updated timestamps."],
+    "steps": [
+      "Open the employee profile from the directory.",
+      "Compare identifier, names, email, phone, department, title, date, and status with the saved record.",
+      "Inspect created/updated timestamps."
+    ],
     "expected_result": "The profile shows the saved values for all employee fields and timestamps without mixing data from another record.",
     "actual_result": "Profile displayed the saved identity, contact, department, title, hire date, and status fields.",
     "priority": "P1",
@@ -535,12 +684,16 @@
     "description": "Verify the edit route loads the selected employee's current values.",
     "preconditions": "Known synthetic employee exists.",
     "test_data": "Existing employee ID.",
-    "steps": ["Open the employee profile.", "Select Edit.", "Compare each form control with the stored employee values."],
+    "steps": [
+      "Open the employee profile.",
+      "Select Edit.",
+      "Compare each form control with the stored employee values."
+    ],
     "expected_result": "The edit form is prefilled with the selected employee's current data, including status and hire date.",
     "actual_result": "Edit form prefilled all employee fields, including current Active status.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-034_Edit-Form-Prefilled_2026-12-02_1.png",
     "source_basis": "Local EmployeeFormPage.jsx fetches detail for edit."
   },
   {
@@ -551,12 +704,16 @@
     "description": "Request an employee ID that is not present.",
     "preconditions": "Known unused employee ID.",
     "test_data": "Nonexistent numeric ID.",
-    "steps": ["Navigate directly to the detail route for the missing ID.", "Wait for the API response.", "Inspect the visible page feedback."],
+    "steps": [
+      "Navigate directly to the detail route for the missing ID.",
+      "Wait for the API response.",
+      "Inspect the visible page feedback."
+    ],
     "expected_result": "API returns HTTP 404 and the UI displays a clear missing-resource/error state rather than a blank or stale profile.",
-    "actual_result": "",
+    "actual_result": "Request for employee ID 999999 returned HTTP 404; the UI displayed ?No Employee matches the given query.?",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-035_Missing-Employee_2026-12-02_1.png",
     "source_basis": "Local DRF ModelViewSet 404 behavior; local detail page generic error handling."
   },
   {
@@ -567,12 +724,16 @@
     "description": "Verify the profile navigation returns to a usable directory.",
     "preconditions": "At least one employee exists.",
     "test_data": "Existing employee profile.",
-    "steps": ["Open a profile.", "Select Directory.", "Inspect the directory page and target employee row."],
+    "steps": [
+      "Open a profile.",
+      "Select Directory.",
+      "Inspect the directory page and target employee row."
+    ],
     "expected_result": "The employee directory opens and shows the record if it matches the current filters.",
-    "actual_result": "",
+    "actual_result": "The Directory link returned from the employee profile to /employees, where the synthetic employee row was visible.",
     "priority": "P3",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-036_Return-To-Directory_2026-12-02_1.png",
     "source_basis": "Local EmployeeDetails.jsx route link."
   },
   {
@@ -583,7 +744,12 @@
     "description": "Change a non-unique field and verify the update persists.",
     "preconditions": "Synthetic employee exists; frontend/API reachable.",
     "test_data": "Change job title to a distinct valid value.",
-    "steps": ["Open the employee edit form.", "Change job title.", "Save changes.", "Reload the profile and directory."],
+    "steps": [
+      "Open the employee edit form.",
+      "Change job title.",
+      "Save changes.",
+      "Reload the profile and directory."
+    ],
     "expected_result": "Update succeeds, a success notification is shown, and the new title persists after reload.",
     "actual_result": "Job-title update succeeded and the profile displayed the saved new title.",
     "priority": "P1",
@@ -599,7 +765,12 @@
     "description": "Save edits while retaining the employee's existing email and employee number.",
     "preconditions": "Existing employee with unique fields.",
     "test_data": "Keep current employee_number/email; change job title.",
-    "steps": ["Open edit for the existing employee.", "Leave employee number and email unchanged.", "Change another field.", "Save."],
+    "steps": [
+      "Open edit for the existing employee.",
+      "Leave employee number and email unchanged.",
+      "Change another field.",
+      "Save."
+    ],
     "expected_result": "The update succeeds; the record is not rejected for its own existing unique values.",
     "actual_result": "Update succeeded while retaining the employee number and email already owned by that record.",
     "priority": "P1",
@@ -615,12 +786,17 @@
     "description": "Try to change one record's unique field to a value used by a different employee.",
     "preconditions": "Two distinct synthetic employees exist.",
     "test_data": "Use the second employee's email or employee number in the first employee's edit.",
-    "steps": ["Edit the first employee.", "Replace one unique field with the second employee's value.", "Save.", "Inspect both records."],
+    "steps": [
+      "Edit the first employee.",
+      "Replace one unique field with the second employee's value.",
+      "Save.",
+      "Inspect both records."
+    ],
     "expected_result": "Backend rejects the duplicate with a field-specific error; neither employee is incorrectly overwritten.",
-    "actual_result": "",
+    "actual_result": "Duplicate email and employee-number updates each returned HTTP 400 with field-specific UI messages. API read-backs confirmed both records retained their original employee numbers, emails, and job titles.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-039_Duplicate-Email-On-Edit_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-039_Duplicate-Number-On-Edit_2026-12-02_1.png; 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local unique model fields and serializer."
   },
   {
@@ -631,12 +807,17 @@
     "description": "Verify the future-date business rule also applies to updates.",
     "preconditions": "Existing synthetic employee and connected API.",
     "test_data": "Tomorrow's hire date.",
-    "steps": ["Open the employee edit form.", "Set hire date to tomorrow.", "Save.", "Inspect validation and stored record."],
+    "steps": [
+      "Open the employee edit form.",
+      "Set hire date to tomorrow.",
+      "Save.",
+      "Inspect validation and stored record."
+    ],
     "expected_result": "Update is rejected with a hire-date error and the saved date remains unchanged.",
-    "actual_result": "",
+    "actual_result": "Edit form rejected tomorrow?s hire date with ?Hire date cannot be in the future.? API read-back confirmed the saved date remained 2026-12-02.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-040_Future-Hire-Date-Edit_2026-12-02_1.png",
     "source_basis": "Local serializer validate_hire_date."
   },
   {
@@ -647,12 +828,17 @@
     "description": "Verify partial update changes only the supplied field.",
     "preconditions": "Existing synthetic employee and local API available.",
     "test_data": "PATCH body with only `job_title`.",
-    "steps": ["Record the existing employee response.", "PATCH only the job_title field.", "GET the employee again.", "Compare changed and omitted fields."],
+    "steps": [
+      "Record the existing employee response.",
+      "PATCH only the job_title field.",
+      "GET the employee again.",
+      "Compare changed and omitted fields."
+    ],
     "expected_result": "HTTP 200; job title is updated and omitted values remain unchanged.",
-    "actual_result": "",
+    "actual_result": "PATCH changed only the job title (HTTP 200); read-back confirmed omitted fields remained unchanged. The synthetic record?s original title was restored.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local ModelViewSet supports PATCH."
   },
   {
@@ -663,12 +849,16 @@
     "description": "Verify update methods do not create or silently accept a nonexistent ID.",
     "preconditions": "Local API available; unused employee ID identified.",
     "test_data": "Nonexistent ID for PUT and PATCH.",
-    "steps": ["Send PUT to the missing detail URL with a valid body.", "Send PATCH to the same URL with one field.", "Inspect both statuses and database."],
+    "steps": [
+      "Send PUT to the missing detail URL with a valid body.",
+      "Send PATCH to the same URL with one field.",
+      "Inspect both statuses and database."
+    ],
     "expected_result": "Both requests return HTTP 404; no employee is created.",
-    "actual_result": "",
+    "actual_result": "PUT and PATCH to missing employee ID 999998 each returned HTTP 404; neither request created a record.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local DRF ModelViewSet detail behavior."
   },
   {
@@ -679,7 +869,12 @@
     "description": "Verify dismissing the confirmation leaves the selected employee intact.",
     "preconditions": "Disposable synthetic employee exists in isolated QA database.",
     "test_data": "Employee number and ID of the disposable record.",
-    "steps": ["Open the employee directory.", "Select Delete for the disposable record.", "Cancel/dismiss the confirmation.", "Refresh and search for the record."],
+    "steps": [
+      "Open the employee directory.",
+      "Select Delete for the disposable record.",
+      "Cancel/dismiss the confirmation.",
+      "Refresh and search for the record."
+    ],
     "expected_result": "No delete request is sent; record remains present and unchanged.",
     "actual_result": "Dismissed delete confirmation left the employee profile available.",
     "priority": "P1",
@@ -695,12 +890,18 @@
     "description": "Delete only the disposable record and verify it is removed.",
     "preconditions": "Disposable synthetic employee exists; isolated database verified.",
     "test_data": "Employee number and ID of the disposable record.",
-    "steps": ["Find the disposable employee.", "Select Delete and verify the confirmation names the intended record.", "Confirm deletion.", "Search or refresh the directory.", "Request the detail again if API is available."],
+    "steps": [
+      "Find the disposable employee.",
+      "Select Delete and verify the confirmation names the intended record.",
+      "Confirm deletion.",
+      "Search or refresh the directory.",
+      "Request the detail again if API is available."
+    ],
     "expected_result": "The intended record is deleted, success feedback is shown, it disappears from the list, and a later detail request returns 404.",
     "actual_result": "Confirmed deletion removed the synthetic record and returned to the empty directory.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-044_Delete-Confirmed_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx and EmployeeViewSet destroy."
   },
   {
@@ -711,12 +912,17 @@
     "description": "Check the profile's deletion action uses confirmation and returns to the directory.",
     "preconditions": "Disposable synthetic employee exists in isolated QA database.",
     "test_data": "Employee ID of the disposable record.",
-    "steps": ["Open the disposable record's profile.", "Select Delete and inspect confirmation text.", "Confirm.", "Observe destination and verify record is absent."],
+    "steps": [
+      "Open the disposable record's profile.",
+      "Select Delete and inspect confirmation text.",
+      "Confirm.",
+      "Observe destination and verify record is absent."
+    ],
     "expected_result": "Deletion is confirmed, success feedback appears, and the app returns to the directory without the record.",
-    "actual_result": "",
+    "actual_result": "Profile deletion confirmation named the intended synthetic employee; confirmation returned to the directory with success feedback, and the deleted record?s API detail returned 404.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-045_Profile-Delete-Directory_2026-12-02_1.png",
     "source_basis": "Local EmployeeDetails.jsx delete handler."
   },
   {
@@ -727,12 +933,16 @@
     "description": "Check initial directory messaging and call to action.",
     "preconditions": "Isolated database contains no employees.",
     "test_data": "No employee records.",
-    "steps": ["Open the employee directory.", "Wait for loading to finish.", "Inspect empty-state text and available action."],
+    "steps": [
+      "Open the employee directory.",
+      "Wait for loading to finish.",
+      "Inspect empty-state text and available action."
+    ],
     "expected_result": "A clear empty-directory message and add-employee action are visible.",
     "actual_result": "Empty directory showed No employees found and the add-employee prompt after cleanup.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-046_Empty-Directory_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx empty-state branch."
   },
   {
@@ -743,12 +953,16 @@
     "description": "Check the directory provides visible feedback during a delayed list request.",
     "preconditions": "Ability to delay local API response.",
     "test_data": "No data mutation.",
-    "steps": ["Delay the employee-list response.", "Open the directory.", "Observe the list area before response completes."],
+    "steps": [
+      "Delay the employee-list response.",
+      "Open the directory.",
+      "Observe the list area before response completes."
+    ],
     "expected_result": "Loading indicator/message is visible until the response resolves; stale or false empty results are not presented as final.",
-    "actual_result": "",
+    "actual_result": "With the employee-list response delayed by 2.5 seconds, ?Loading employees...? was visible before the response completed.",
     "priority": "P3",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-047_Directory-Loading-State_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx loading state."
   },
   {
@@ -759,12 +973,16 @@
     "description": "Verify list request failure is visible and not displayed as an empty successful result.",
     "preconditions": "Directory available; local API stopped or list request returns error.",
     "test_data": "No data mutation.",
-    "steps": ["Stop/block the API or return an error for the list request.", "Open or refresh Employees.", "Inspect the visible error and result state."],
+    "steps": [
+      "Stop/block the API or return an error for the list request.",
+      "Open or refresh Employees.",
+      "Inspect the visible error and result state."
+    ],
     "expected_result": "A user-readable error is displayed; the page does not claim that the directory is empty or that the request succeeded.",
-    "actual_result": "",
+    "actual_result": "An aborted employee-list request displayed ?Could not connect to StaffHub. Check that the backend is running.? The page did not show the empty-directory state.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-048_Directory-API-Failure_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx and getApiErrorMessage."
   },
   {
@@ -775,12 +993,17 @@
     "description": "Check core actions and readable content on a narrow viewport.",
     "preconditions": "Reachable non-production application; browser viewport controls available.",
     "test_data": "Viewport approximately 375 x 812 CSS pixels.",
-    "steps": ["Set viewport to mobile width.", "Open dashboard and directory.", "Open create form and profile.", "Check key controls, labels, and horizontal overflow."],
+    "steps": [
+      "Set viewport to mobile width.",
+      "Open dashboard and directory.",
+      "Open create form and profile.",
+      "Check key controls, labels, and horizontal overflow."
+    ],
     "expected_result": "Primary navigation and actions remain usable; content can be read without unintended page-level horizontal overflow or clipped essential controls.",
-    "actual_result": "",
+    "actual_result": "At 390 ? 844, the 250-pixel sidebar left a narrow main area. Dashboard headings, directory controls, form fields, and profile content were clipped beyond the viewport; the page did not provide horizontal scrolling to reach them. DEF-001 recorded.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Failed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-049_Mobile-Dashboard_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-049_Mobile-Directory_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-049_Mobile-Create-Form_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-049_Mobile-Profile_2026-12-02_1.png",
     "source_basis": "Local styles.css responsive media queries; deployed UI unavailable."
   },
   {
@@ -791,12 +1014,17 @@
     "description": "Check the layout at common tablet and desktop viewport sizes.",
     "preconditions": "Reachable non-production application with seeded employees.",
     "test_data": "Viewports approximately 768 x 1024 and 1366 x 768 CSS pixels.",
-    "steps": ["Inspect dashboard at tablet width.", "Inspect employee directory and action controls at tablet width.", "Repeat at desktop width.", "Check for clipped content and usable pagination."],
+    "steps": [
+      "Inspect dashboard at tablet width.",
+      "Inspect employee directory and action controls at tablet width.",
+      "Repeat at desktop width.",
+      "Check for clipped content and usable pagination."
+    ],
     "expected_result": "Metrics, navigation, employee data, and actions remain usable; any table scrolling is contained and intentional.",
-    "actual_result": "",
+    "actual_result": "At 768 x 1024, dashboard metric labels and values were visible with no page-level horizontal overflow. The recent table was contained in a 464px parent with overflow-x:auto (680px content); scrolling exposed the employee action. Directory search/filter and Add/View/Edit/Delete controls were visible; its 950px table used contained scrolling. At 1366 x 768, dashboard metrics, employee row, navigation, and directory action controls remained visible with no page-level horizontal overflow; the table fit. Single-record pagination showed Page 1 with Previous/Next disabled.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-050_Tablet-Dashboard_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-050_Tablet-Directory_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-050_Desktop-Dashboard_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-050_Desktop-Directory_2026-12-02_1.png",
     "source_basis": "Local styles.css and table-responsive wrapper; deployed UI unavailable."
   }
 ]

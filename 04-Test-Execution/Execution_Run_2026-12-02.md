@@ -10,7 +10,8 @@
 - **API method:** Temporary Python standard-library HTTP runner; Postman collection not executed
 - **Test data:** Fictional records created for this run only and removed after testing
 - **Production:** Not tested; supplied Vercel URL returned `404: NOT_FOUND`
-- **Evidence:** This run log records observed outcomes. No screenshots were captured specifically for this run; the four screenshots in `06-Test-Evidence/evidence/` remain exploratory.
+- **Evidence:** Supplemental screenshots were captured after the recorded execution to illustrate UI states associated with seven of the 28 passed UI cases. They are not contemporaneous proof of every test step and do not add to the execution count. The four earlier exploratory screenshots remain separate; see the [evidence guide](../06-Test-Evidence/README.md).
+- **Run segment:** This file records the initial execution snapshot only. The same-day continuation, including final case statuses, mobile viewport failure, and additional evidence, is in [Execution_Run_2026-12-02_Continuation.md](./Execution_Run_2026-12-02_Continuation.md).
 
 ## Results
 
@@ -20,7 +21,7 @@
 | API | 20 | 20 | 0 | 0 |
 | **Total** | **70** | **48** | **0** | **22** |
 
-No defects were confirmed in the executed cases. The defect log remains empty. Passing these selected cases does not establish that the unexecuted cases or deployed application work correctly.
+No defects were confirmed in this initial segment. The later continuation recorded a mobile layout failure as DEF-001. These initial results are historical; see the continuation report for final status.
 
 During TC-020 setup, an initial employee number exceeded the source model's 20-character limit and was rejected with a field validation message. The test data was shortened before the valid create; this setup correction was not counted as TC-030, which remains Not Run.
 
@@ -57,7 +58,19 @@ During TC-020 setup, an initial employee number exceeded the source model's 20-c
 | TC-044 | Passed | Confirming deletion removed the synthetic record and returned to the empty directory. |
 | TC-046 | Passed | Empty directory displayed “No employees found” and the add-employee prompt after cleanup. |
 
-All other UI cases remain **Not Run**. In particular, remaining validation boundaries, backend outage/error states, and responsive checks were not included in this run.
+At the end of this initial segment, the other UI cases remained **Not Run**. The continuation report records their subsequent outcomes.
+
+## Supplemental screenshots associated with passed UI cases
+
+| Case | Screenshot | Captured state |
+|---|---|---|
+| TC-001 | [Dashboard empty state](../06-Test-Evidence/evidence/TC-001_Dashboard-Empty_2026-12-02_1.png) | Zero totals and dashboard empty state. |
+| TC-020 | [Create success](../06-Test-Evidence/evidence/TC-020_Create-Employee-Success_2026-12-02_1.png) | Fictional employee profile and create-success notification. |
+| TC-021 | [Persistence after reload](../06-Test-Evidence/evidence/TC-021_Persist-After-Reload_2026-12-02_1.png) | Fictional employee profile displayed after reload. |
+| TC-023 | [Required-field validation](../06-Test-Evidence/evidence/TC-023_Required-Field-Validation_2026-12-02_1.png) | Eight required-field messages after blank submission. |
+| TC-034 | [Prefilled edit form](../06-Test-Evidence/evidence/TC-034_Edit-Form-Prefilled_2026-12-02_1.png) | Existing fictional employee values prefilled for editing. |
+| TC-044 | [Delete confirmation result](../06-Test-Evidence/evidence/TC-044_Delete-Confirmed_2026-12-02_1.png) | Empty directory and delete-success notification after deletion. |
+| TC-046 | [Empty directory](../06-Test-Evidence/evidence/TC-046_Empty-Directory_2026-12-02_1.png) | Empty-directory message and add-employee action. |
 
 ## API test results
 
