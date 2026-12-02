@@ -1,0 +1,179 @@
+﻿Test Case ID,Scenario ID,Module,Title,Description,Preconditions,Test Data,Test Steps,Expected Result,Actual Result,Priority,Status,Evidence Reference,Source Basis
+TC-001,SC-DASH-01,Dashboard,Load dashboard summary with no employees,Check the dashboard when the isolated database contains no employee records.,Reachable test build; isolated database with zero employees.,No employee records.,"1. Open the dashboard.
+2. Wait for dashboard data loading to finish.
+3. Inspect all summary metrics and the recent-employee section.","Employee, active, inactive, and department counts show zero; a clear empty state is shown without a fabricated employee row.",,P1,Not Run,,Local Dashboard.jsx and dashboard_stats view; deployment identity unconfirmed.
+TC-002,SC-DASH-01,Dashboard,Calculate active and inactive totals from records,Compare dashboard status totals against known synthetic employee records.,Isolated database contains two ACTIVE and one INACTIVE employee.,3 synthetic records across both employment statuses.,"1. Record the expected status counts from the test data.
+2. Open or refresh the dashboard.
+3. Compare the active and inactive metrics with the seeded records.",Active count is 2 and inactive count is 1; total employees is 3.,,P1,Not Run,,Local Dashboard.jsx and dashboard_stats view.
+TC-003,SC-DASH-01,Dashboard,Count distinct departments rather than employee rows,Verify employees sharing a department do not inflate the department total.,Isolated database has three employees in two distinct departments.,2 employees in Engineering; 1 in Operations.,"1. Seed the three synthetic records.
+2. Open or refresh the dashboard.
+3. Compare the department metric with the distinct department names.","Department total is 2, not 3.",,P1,Not Run,,Local dashboard_stats view uses distinct department values.
+TC-004,SC-DASH-02,Dashboard,Show no more than five recently added employees,Check recent employee list size and order when more than five records exist.,Isolated database contains at least six records with distinct creation times.,Six synthetic employees created in known order.,"1. Create six synthetic employee records.
+2. Open or refresh the dashboard.
+3. Count the recent rows and compare their relative creation order.","No more than five records appear, ordered from most recently created to older records.",,P2,Not Run,,Local dashboard_stats view orders by created_at descending and takes five.
+TC-005,SC-DASH-02,Dashboard,Open the directory from the dashboard empty state,Check the primary action presented when there are no employee records.,Isolated database contains no employees.,No employee records.,"1. Open the dashboard.
+2. Wait until the empty state is visible.
+3. Activate the add-employee action.",A useful empty-state message is visible and the add action opens the employee creation form.,,P2,Not Run,,Local Dashboard.jsx.
+TC-006,SC-DASH-03,Dashboard,Show loading and API connection error states,Check dashboard feedback while the request is pending and when the backend is unreachable.,Browser test build; ability to delay or stop the local API.,No employee changes.,"1. Load the dashboard with a delayed API response and observe the loading indicator.
+2. Stop or block the API and reload the dashboard.
+3. Read the visible error message.","Loading feedback is visible while pending; connection failure produces a visible, understandable error rather than false zero counts.",,P2,Not Run,,Local Dashboard.jsx and getApiErrorMessage service.
+TC-007,SC-DIR-01,Employee Directory,Display required employee directory columns,"Verify directory rows expose the core employee identity, role, hire date, and status values.",At least one known synthetic employee exists.,"Employee with unique number, email, phone, department, title, hire date, and status.","1. Open Employees.
+2. Locate the seeded employee.
+3. Compare visible row values with the saved record.","Employee number, full name, email, phone, department, job title, hire date, status, and actions are represented in the directory.",,P1,Not Run,,Local Employees.jsx and supplied feature brief.
+TC-008,SC-DIR-01,Employee Directory,Render active and inactive status badges,Check both supported employment statuses are clearly distinguishable in directory rows.,One ACTIVE and one INACTIVE synthetic employee exist.,Two records with different statuses.,"1. Open the directory.
+2. Locate each seeded employee.
+3. Inspect each status label and badge.",Each row displays the correct human-readable status; status is not inferred from unrelated fields.,,P2,Not Run,,Local StatusBadge.jsx and Employee model choices.
+TC-009,SC-DIR-01,Employee Directory,Open employee view and edit actions from a row,Verify row actions target the selected employee rather than another record.,At least two employees exist.,Select the second employee in the directory.,"1. Open Employees.
+2. Activate View for the selected row and note the employee.
+3. Return to the list and activate Edit on the same row.",View and Edit open the selected employee's details and prefilled edit form respectively.,,P1,Not Run,,Local Employees.jsx and App.jsx routes.
+TC-010,SC-DIR-02,Search,Search by employee number,Find a record using a distinctive portion of its employee number.,Target and non-target records exist.,Search using a unique substring of the target employee number.,"1. Open Employees.
+2. Enter the employee-number substring.
+3. Apply filters.
+4. Inspect the returned rows.",The matching employee appears and non-matching records do not appear in the filtered result.,,P2,Not Run,,Local EmployeeViewSet search_fields.
+TC-011,SC-DIR-02,Search,Search by first or last name,Find employees using a name term.,At least one target and one non-target record exist.,Distinctive first- or last-name fragment.,"1. Enter a distinctive name fragment in search.
+2. Apply filters.
+3. Inspect returned employees.",Employees matching the name term appear; unrelated employees are excluded.,,P2,Not Run,,Local EmployeeViewSet search_fields.
+TC-012,SC-DIR-02,Search,"Search by email, phone, department, and job title",Verify search covers the other fields declared searchable in the backend.,"Seed records with distinct email, phone, department, and job title values.",One unique search term for each supported field.,"1. Search by the target email and apply filters.
+2. Repeat with target phone number.
+3. Repeat with department.
+4. Repeat with job title.",Each search returns the record containing the term in the queried field.,,P2,Not Run,,Local EmployeeViewSet search_fields; UI placeholder does not list every backend field.
+TC-013,SC-DIR-02,Search,Show no-results state and recover after clearing search,Check an unmatched query and recovery to the unfiltered directory.,At least one employee exists.,A search string absent from all employee fields.,"1. Search for the unmatched string and apply.
+2. Observe the no-results message.
+3. Clear the query and apply again.",A clear no-results state appears for the unmatched term; clearing it restores the employee rows.,,P2,Not Run,,Local Employees.jsx empty-state handling.
+TC-014,SC-DIR-03,Filters,Filter by exact department,Verify the department filter returns only the selected exact department value.,Employees exist in at least two departments.,Department value exactly matching one seeded department.,"1. Enter a department value.
+2. Apply filters.
+3. Inspect each returned row's department.",All returned rows have the exact requested department; records in other departments are excluded.,,P2,Not Run,,Local EmployeeViewSet filterset_fields.
+TC-015,SC-DIR-03,Filters,Filter active and inactive employees,Check each supported status option independently.,At least one ACTIVE and one INACTIVE employee exist.,"Employment status ACTIVE, then INACTIVE.","1. Select Active and apply filters; inspect results.
+2. Select Inactive and apply filters; inspect results.",Each filter returns only rows whose status matches the selected value.,,P2,Not Run,,Local EmployeeViewSet filterset_fields and Employees.jsx.
+TC-016,SC-DIR-03,Filters,"Combine department, status, and search filters",Verify simultaneous list criteria narrow results consistently.,Seed records with overlapping and non-overlapping department/status/search values.,One record matching all criteria and decoys matching only subsets.,"1. Enter the matching search term.
+2. Set the target department and status.
+3. Apply filters.
+4. Compare returned rows with the seeded data.",Only records matching all active criteria appear.,,P2,Not Run,,Local EmployeeViewSet filter and search backends.
+TC-017,SC-DIR-04,Pagination,Show no more than ten employees on a page,Check the configured page size at the first page boundary.,At least eleven employee records exist.,Eleven synthetic employees.,"1. Open the directory with no filters.
+2. Count the first-page rows.
+3. Inspect the pagination count and Next control.",The first page contains at most ten employees and indicates an additional page is available.,,P2,Not Run,,Local REST_FRAMEWORK PAGE_SIZE setting and Employees.jsx.
+TC-018,SC-DIR-04,Pagination,Navigate forward and back between pages,Verify page controls change the displayed records and return correctly.,At least eleven employees exist with stable ordering.,Eleven or more synthetic records.,"1. Open page 1 and record visible employee numbers.
+2. Select Next.
+3. Verify page 2 and its rows.
+4. Select Previous.",Page 2 displays the next slice; Previous returns to page 1 without duplicating or losing records.,,P2,Not Run,,Local DRF page-number pagination and Employees.jsx.
+TC-019,SC-DIR-04,Pagination,Restart pagination when filters change,Apply a filter from a later page and verify the result set does not remain on an invalid page.,More than ten records exist; chosen filter returns one page or fewer.,"Navigate to page 2, then apply a filter with a small result set.","1. Navigate to page 2.
+2. Set a filter whose results fit on one page.
+3. Apply the filter.
+4. Inspect page indicator and results.",The results start at page 1 and show the filtered records rather than an empty stale page.,,P2,Not Run,,Local Employees.jsx resets page to 1 when applying filters.
+TC-020,SC-CREATE-01,Create Employee,Create an employee with valid complete data,"Submit all required fields with valid, unique values.",Create form and isolated backend are available; chosen values are unique.,Synthetic names; unique employee number/email; valid phone/department/title; past hire date; ACTIVE status.,"1. Open Add employee.
+2. Enter every required field.
+3. Select a valid status.
+4. Submit once.
+5. Inspect the confirmation and resulting page.","A new record is persisted, a success notification appears, and the saved record is displayed. The local client currently navigates to the profile; confirm whether this is the intended behavior.",,P1,Not Run,,"Local EmployeeFormPage.jsx, EmployeeForm.jsx, serializer, and supplied create requirements."
+TC-021,SC-CREATE-01,Create Employee,Keep a created employee after reload,Verify a successful create is retrieved from the persistent backend rather than client-only state.,A synthetic employee has been successfully created in isolated test environment.,The newly created employee number.,"1. Note the created employee number.
+2. Reload the browser.
+3. Open the employee directory and search for the number.
+4. Open its profile.",The same record and saved field values are returned after reload.,,P1,Not Run,,Local Axios API service and SQLite/Django source; persistence still requires execution.
+TC-022,SC-CREATE-01,Create Employee,Create an inactive employee,Verify the alternate allowed status can be selected and saved.,Create form and isolated backend are available; unique test data is available.,Complete valid employee with employment_status INACTIVE.,"1. Open the create form.
+2. Enter valid required values.
+3. Select Inactive.
+4. Submit and open the saved profile.",The record saves with INACTIVE status and the UI presents the matching inactive badge.,,P2,Not Run,,Local Employee model choices and EmployeeForm.jsx.
+TC-023,SC-CREATE-02,Form Validation,Require every employee form field,"Submit with required fields empty, then verify field-level messages and no record creation.",Create form is available.,All fields blank; repeat with one required field blank at a time if field-level coverage is needed.,"1. Open Add employee.
+2. Leave required fields empty.
+3. Submit.
+4. Inspect each validation message and API/database state.",Submission is prevented or rejected; each missing required field is identified; no employee is created.,,P1,Not Run,,Local EmployeeForm.jsx required checks and ModelSerializer fields.
+TC-024,SC-CREATE-02,Form Validation,Reject malformed email address,Verify client and backend reject an invalid email format.,Create form and isolated backend are available.,"Examples: `name-at-example.com`, `name@`, and `name example.com`.","1. Enter otherwise valid employee values.
+2. Enter a malformed email.
+3. Submit.
+4. Inspect the field error and verify no record was saved.",The invalid email is rejected with a clear email-specific message and no record is created.,,P1,Not Run,,Local EmployeeForm.jsx email check and Django EmailField.
+TC-025,SC-VALID-01,Form Validation,Reject a duplicate employee number,Attempt to create a different person using an existing employee number.,Existing employee is present; isolated backend is available.,Existing employee number with otherwise unique valid fields.,"1. Open Add employee.
+2. Enter valid values except for the duplicate employee number.
+3. Submit.
+4. Inspect feedback and verify the existing record remains unchanged.",The backend rejects the duplicate with an employee-number-specific error; no duplicate is created.,,P1,Not Run,,Local Employee model unique constraint and DRF ModelSerializer.
+TC-026,SC-VALID-01,Form Validation,Reject a duplicate email address,Attempt to create a different employee using an existing email.,Existing employee is present; isolated backend is available.,Existing email with otherwise unique valid fields.,"1. Open Add employee.
+2. Enter valid values except for the duplicate email.
+3. Submit.
+4. Inspect feedback and verify the existing record remains unchanged.",The backend rejects the duplicate with an email-specific error; no duplicate is created.,,P1,Not Run,,Local Employee model unique constraint and DRF ModelSerializer.
+TC-027,SC-VALID-02,Form Validation,Reject a hire date in the future,Check the date boundary in both browser form and backend API.,Create form/backend available; environment date recorded.,Tomorrow's date in the environment's local date context.,"1. Enter otherwise valid employee fields.
+2. Set hire date to tomorrow.
+3. Submit through UI.
+4. If possible, send equivalent request directly to local API.",Future date is rejected with a hire-date error and no record is created.,,P1,Not Run,,Local EmployeeForm.jsx max date and serializer validate_hire_date.
+TC-028,SC-VALID-02,Form Validation,Accept today's hire date,Test the inclusive boundary at the current allowed date.,Create form/backend available; local date/timezone recorded.,Today's date according to the test environment.,"1. Enter otherwise valid employee fields.
+2. Set hire date to today's date.
+3. Submit.
+4. Inspect saved hire date.",Today's date is accepted and saved without a future-date error.,,P2,Not Run,,Local form and serializer compare date with current local date.
+TC-029,SC-VALID-02,Form Validation / API,Reject unsupported employment status through the API,Send an unsupported enum value directly to the local API because the UI select only exposes the allowed choices.,Local API available in an isolated test environment.,employment_status = `ON_LEAVE`; all other fields valid and unique.,"1. Prepare a valid employee POST body.
+2. Replace status with an unsupported value.
+3. Send POST to `/api/employees/`.
+4. Inspect response and database.",HTTP 400 identifies employment_status; the invalid record is not persisted.,,P1,Not Run,,Local Employee.EmploymentStatus choices and serializer.
+TC-030,SC-VALID-02,Form Validation / API,Check maximum field lengths and over-limit values,Verify declared model/serializer maximum lengths accept the limit and reject values beyond it.,Local API available in isolated test environment.,employee_number 20 characters; first/last 100; phone 30; department/job title 100; email no more than 254; repeat with one character over the applicable limit.,"1. Submit a record whose tested field is at its declared maximum.
+2. Verify the boundary value response.
+3. Submit another unique record with that field one character over.
+4. Inspect validation response and persistence.",Values within the declared limit are accepted; over-limit values are rejected with a field-specific 400 response.,,P2,Not Run,,Local Employee model field max_length declarations; exact client behavior unverified.
+TC-031,SC-CREATE-03,Form Validation,Display backend uniqueness errors in the form,Verify backend validation is surfaced by the client when a duplicate passes browser-side checks.,One existing employee; frontend connected to local API.,Duplicate email or employee number with otherwise valid form values.,"1. Enter a duplicate identifier/email and valid remaining fields.
+2. Submit the form.
+3. Inspect the field-level message and overall request feedback.",The form displays the backend validation message; it does not report success or discard unrelated field values.,,P1,Not Run,,Local EmployeeForm.jsx apiErrorsToFormErrors and serializer.
+TC-032,SC-CREATE-03,Form/API Error Handling,Show a useful error when create request cannot connect,Verify create flow handles a backend network failure without a false success.,Frontend available; API stopped or request blocked.,Complete valid synthetic employee values.,"1. Stop/block the local API.
+2. Complete the form with valid data.
+3. Submit.
+4. Inspect visible error and button state.","A connection error is shown, success navigation/toast is not shown, and the user can retry when service returns.",,P1,Not Run,,Local getApiErrorMessage and EmployeeForm.jsx.
+TC-033,SC-DETAIL-01,Employee Details,View all saved employee profile fields,Compare profile details with the employee record returned by the API.,Known synthetic employee exists.,Record with distinct values in all fields.,"1. Open the employee profile from the directory.
+2. Compare identifier, names, email, phone, department, title, date, and status with the saved record.
+3. Inspect created/updated timestamps.",The profile shows the saved values for all employee fields and timestamps without mixing data from another record.,,P1,Not Run,,Local EmployeeDetails.jsx and EmployeeSerializer.
+TC-034,SC-EDIT-01,Employee Details / Edit,Open edit form with current values prefilled,Verify the edit route loads the selected employee's current values.,Known synthetic employee exists.,Existing employee ID.,"1. Open the employee profile.
+2. Select Edit.
+3. Compare each form control with the stored employee values.","The edit form is prefilled with the selected employee's current data, including status and hire date.",,P1,Not Run,,Local EmployeeFormPage.jsx fetches detail for edit.
+TC-035,SC-DETAIL-01,Employee Details,Handle a nonexistent employee profile,Request an employee ID that is not present.,Known unused employee ID.,Nonexistent numeric ID.,"1. Navigate directly to the detail route for the missing ID.
+2. Wait for the API response.
+3. Inspect the visible page feedback.",API returns HTTP 404 and the UI displays a clear missing-resource/error state rather than a blank or stale profile.,,P1,Not Run,,Local DRF ModelViewSet 404 behavior; local detail page generic error handling.
+TC-036,SC-DETAIL-01,Employee Details,Return to directory from employee profile,Verify the profile navigation returns to a usable directory.,At least one employee exists.,Existing employee profile.,"1. Open a profile.
+2. Select Directory.
+3. Inspect the directory page and target employee row.",The employee directory opens and shows the record if it matches the current filters.,,P3,Not Run,,Local EmployeeDetails.jsx route link.
+TC-037,SC-EDIT-01,Edit Employee,Save a valid employee update,Change a non-unique field and verify the update persists.,Synthetic employee exists; frontend/API reachable.,Change job title to a distinct valid value.,"1. Open the employee edit form.
+2. Change job title.
+3. Save changes.
+4. Reload the profile and directory.","Update succeeds, a success notification is shown, and the new title persists after reload.",,P1,Not Run,,Local EmployeeFormPage.jsx and Axios updateEmployee.
+TC-038,SC-EDIT-01,Edit Employee,Accept unchanged unique values when editing the same record,Save edits while retaining the employee's existing email and employee number.,Existing employee with unique fields.,Keep current employee_number/email; change job title.,"1. Open edit for the existing employee.
+2. Leave employee number and email unchanged.
+3. Change another field.
+4. Save.",The update succeeds; the record is not rejected for its own existing unique values.,,P1,Not Run,,Local DRF ModelSerializer uniqueness handling and ModelViewSet update.
+TC-039,SC-EDIT-02,Edit Employee,Reject an email or employee number owned by another record,Try to change one record's unique field to a value used by a different employee.,Two distinct synthetic employees exist.,Use the second employee's email or employee number in the first employee's edit.,"1. Edit the first employee.
+2. Replace one unique field with the second employee's value.
+3. Save.
+4. Inspect both records.",Backend rejects the duplicate with a field-specific error; neither employee is incorrectly overwritten.,,P1,Not Run,,Local unique model fields and serializer.
+TC-040,SC-EDIT-02,Edit Employee,Reject a future hire date during edit,Verify the future-date business rule also applies to updates.,Existing synthetic employee and connected API.,Tomorrow's hire date.,"1. Open the employee edit form.
+2. Set hire date to tomorrow.
+3. Save.
+4. Inspect validation and stored record.",Update is rejected with a hire-date error and the saved date remains unchanged.,,P1,Not Run,,Local serializer validate_hire_date.
+TC-041,SC-EDIT-01,API Partial Update,Apply a PATCH without changing omitted fields,Verify partial update changes only the supplied field.,Existing synthetic employee and local API available.,PATCH body with only `job_title`.,"1. Record the existing employee response.
+2. PATCH only the job_title field.
+3. GET the employee again.
+4. Compare changed and omitted fields.",HTTP 200; job title is updated and omitted values remain unchanged.,,P1,Not Run,,Local ModelViewSet supports PATCH.
+TC-042,SC-EDIT-02,API Update,Return 404 for PUT or PATCH of a missing employee,Verify update methods do not create or silently accept a nonexistent ID.,Local API available; unused employee ID identified.,Nonexistent ID for PUT and PATCH.,"1. Send PUT to the missing detail URL with a valid body.
+2. Send PATCH to the same URL with one field.
+3. Inspect both statuses and database.",Both requests return HTTP 404; no employee is created.,,P1,Not Run,,Local DRF ModelViewSet detail behavior.
+TC-043,SC-DELETE-01,Delete Employee,Cancel the delete confirmation,Verify dismissing the confirmation leaves the selected employee intact.,Disposable synthetic employee exists in isolated QA database.,Employee number and ID of the disposable record.,"1. Open the employee directory.
+2. Select Delete for the disposable record.
+3. Cancel/dismiss the confirmation.
+4. Refresh and search for the record.",No delete request is sent; record remains present and unchanged.,,P1,Not Run,,Local Employees.jsx window.confirm flow.
+TC-044,SC-DELETE-01,Delete Employee,Confirm deletion and refresh the directory,Delete only the disposable record and verify it is removed.,Disposable synthetic employee exists; isolated database verified.,Employee number and ID of the disposable record.,"1. Find the disposable employee.
+2. Select Delete and verify the confirmation names the intended record.
+3. Confirm deletion.
+4. Search or refresh the directory.
+5. Request the detail again if API is available.","The intended record is deleted, success feedback is shown, it disappears from the list, and a later detail request returns 404.",,P1,Not Run,,Local Employees.jsx and EmployeeViewSet destroy.
+TC-045,SC-DELETE-01,Delete Employee,Delete a disposable employee from its profile,Check the profile's deletion action uses confirmation and returns to the directory.,Disposable synthetic employee exists in isolated QA database.,Employee ID of the disposable record.,"1. Open the disposable record's profile.
+2. Select Delete and inspect confirmation text.
+3. Confirm.
+4. Observe destination and verify record is absent.","Deletion is confirmed, success feedback appears, and the app returns to the directory without the record.",,P2,Not Run,,Local EmployeeDetails.jsx delete handler.
+TC-046,SC-UX-01,Directory UX,Show a useful empty state for an empty directory,Check initial directory messaging and call to action.,Isolated database contains no employees.,No employee records.,"1. Open the employee directory.
+2. Wait for loading to finish.
+3. Inspect empty-state text and available action.",A clear empty-directory message and add-employee action are visible.,,P2,Not Run,,Local Employees.jsx empty-state branch.
+TC-047,SC-UX-01,Directory UX,Show loading feedback while employee list is pending,Check the directory provides visible feedback during a delayed list request.,Ability to delay local API response.,No data mutation.,"1. Delay the employee-list response.
+2. Open the directory.
+3. Observe the list area before response completes.",Loading indicator/message is visible until the response resolves; stale or false empty results are not presented as final.,,P3,Not Run,,Local Employees.jsx loading state.
+TC-048,SC-UX-01,Directory UX,Show a useful list error when the API fails,Verify list request failure is visible and not displayed as an empty successful result.,Directory available; local API stopped or list request returns error.,No data mutation.,"1. Stop/block the API or return an error for the list request.
+2. Open or refresh Employees.
+3. Inspect the visible error and result state.",A user-readable error is displayed; the page does not claim that the directory is empty or that the request succeeded.,,P2,Not Run,,Local Employees.jsx and getApiErrorMessage.
+TC-049,SC-RESP-01,Responsive UI,"Use navigation, directory, and forms at mobile width",Check core actions and readable content on a narrow viewport.,Reachable non-production application; browser viewport controls available.,Viewport approximately 375 x 812 CSS pixels.,"1. Set viewport to mobile width.
+2. Open dashboard and directory.
+3. Open create form and profile.
+4. Check key controls, labels, and horizontal overflow.",Primary navigation and actions remain usable; content can be read without unintended page-level horizontal overflow or clipped essential controls.,,P2,Not Run,,Local styles.css responsive media queries; deployed UI unavailable.
+TC-050,SC-RESP-01,Responsive UI,Use dashboard and employee table at tablet and desktop widths,Check the layout at common tablet and desktop viewport sizes.,Reachable non-production application with seeded employees.,Viewports approximately 768 x 1024 and 1366 x 768 CSS pixels.,"1. Inspect dashboard at tablet width.
+2. Inspect employee directory and action controls at tablet width.
+3. Repeat at desktop width.
+4. Check for clipped content and usable pagination.","Metrics, navigation, employee data, and actions remain usable; any table scrolling is contained and intentional.",,P2,Not Run,,Local styles.css and table-responsive wrapper; deployed UI unavailable.

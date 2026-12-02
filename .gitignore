@@ -1,0 +1,8 @@
+# Excel temporary/lock files
+~$*.xlsx
+*.tmp
+
+# Local tooling
+__pycache__/
+.DS_Store
+Thumbs.db

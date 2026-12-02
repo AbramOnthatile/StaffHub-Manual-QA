@@ -1,0 +1,342 @@
+{
+  "info": {
+    "_postman_id": "64df90b2-4461-4058-9d29-a96c2604300b",
+    "name": "StaffHub Local API QA",
+    "description": "Unexecuted manual API requests based on the untracked local Django REST Framework source. Use only against an isolated local/dev database. Do not point create/update/delete requests at production. Run Create before requests that use employeeId; Delete removes only the created disposable record.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "employeeId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "API-001 List employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/employees/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Uses DRF pagination response shape', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.have.property('count');",
+              "  pm.expect(body).to.have.property('next');",
+              "  pm.expect(body).to.have.property('previous');",
+              "  pm.expect(body.results).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-020 Dashboard statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/dashboard/stats/",
+          "host": ["{{baseUrl}}"],
+          "path": ["dashboard", "stats", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Includes dashboard statistics', function () {",
+              "  const body = pm.response.json();",
+              "  ['total_employees', 'active_employees', 'inactive_employees', 'total_departments', 'employee_statistics', 'recent_employees'].forEach(function (key) { pm.expect(body).to.have.property(key); });",
+              "  pm.expect(body.recent_employees).to.be.an('array').with.lengthOf.at.most(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-006 Create disposable employee",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const suffix = Date.now().toString();",
+              "pm.collectionVariables.set('qaSuffix', suffix);",
+              "pm.collectionVariables.set('employeeNumber', 'QA-' + suffix);",
+              "pm.collectionVariables.set('employeeEmail', 'staffhub-' + suffix + '@example.com');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Creates employee with HTTP 201', function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) {",
+              "  const body = pm.response.json();",
+              "  pm.collectionVariables.set('employeeId', body.id.toString());",
+              "  pm.test('Response includes created employee fields', function () {",
+              "    pm.expect(body.employee_number).to.eql(pm.collectionVariables.get('employeeNumber'));",
+              "    pm.expect(body.email).to.eql(pm.collectionVariables.get('employeeEmail'));",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_number\": \"{{employeeNumber}}\",\n  \"first_name\": \"QA\",\n  \"last_name\": \"Disposable\",\n  \"email\": \"{{employeeEmail}}\",\n  \"phone_number\": \"+1 555 0100\",\n  \"department\": \"Quality Assurance\",\n  \"job_title\": \"QA Tester\",\n  \"hire_date\": \"2024-01-15\",\n  \"employment_status\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/employees/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", ""]
+        }
+      }
+    },
+    {
+      "name": "API-013 Read created employee",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/employees/{{employeeId}}/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "{{employeeId}}", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Returns the created employee', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.employee_number).to.eql(pm.collectionVariables.get('employeeNumber'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-009 Reject duplicate employee number",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_number\": \"{{employeeNumber}}\",\n  \"first_name\": \"QA\",\n  \"last_name\": \"Duplicate\",\n  \"email\": \"duplicate-{{qaSuffix}}@example.com\",\n  \"phone_number\": \"+1 555 0101\",\n  \"department\": \"Quality Assurance\",\n  \"job_title\": \"QA Tester\",\n  \"hire_date\": \"2024-01-15\",\n  \"employment_status\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/employees/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Duplicate employee number is rejected with HTTP 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('Response identifies employee_number', function () { pm.expect(pm.response.json()).to.have.property('employee_number'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-016 Patch job title",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"job_title\": \"QA Senior Tester\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/employees/{{employeeId}}/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "{{employeeId}}", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('PATCH succeeds with HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Only requested field changes', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.job_title).to.eql('QA Senior Tester');",
+              "  pm.expect(body.employee_number).to.eql(pm.collectionVariables.get('employeeNumber'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-011 Reject future hire date",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_number\": \"FUTURE-{{qaSuffix}}\",\n  \"first_name\": \"QA\",\n  \"last_name\": \"FutureDate\",\n  \"email\": \"future-{{qaSuffix}}@example.com\",\n  \"phone_number\": \"+1 555 0102\",\n  \"department\": \"Quality Assurance\",\n  \"job_title\": \"QA Tester\",\n  \"hire_date\": \"2999-01-01\",\n  \"employment_status\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/employees/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Future date is rejected with HTTP 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('Response identifies hire_date', function () { pm.expect(pm.response.json()).to.have.property('hire_date'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-017 Missing employee update returns 404",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"job_title\": \"No Such Employee\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/employees/999999999/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "999999999", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Missing employee update returns HTTP 404', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-018 Delete disposable employee",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/employees/{{employeeId}}/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "{{employeeId}}", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Delete returns HTTP 204', function () { pm.response.to.have.status(204); });",
+              "pm.collectionVariables.set('deletedEmployeeId', pm.collectionVariables.get('employeeId'));",
+              "pm.collectionVariables.unset('employeeId');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-018 Verify deleted employee is not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/employees/{{deletedEmployeeId}}/",
+          "host": ["{{baseUrl}}"],
+          "path": ["employees", "{{deletedEmployeeId}}", ""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Deleted employee is not found', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

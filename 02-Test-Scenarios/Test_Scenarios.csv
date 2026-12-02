@@ -1,0 +1,19 @@
+﻿Scenario ID,Module,Scenario,Preconditions,Linked Test Cases,Priority,Status
+SC-DASH-01,Dashboard,Load workforce summary from employee records,Dashboard/API environment available,TC-001;TC-002;TC-003,High,Not Run
+SC-DASH-02,Dashboard,Show recent employees and empty state,Dashboard/API environment available,TC-004;TC-005,Medium,Not Run
+SC-DASH-03,Dashboard,Handle dashboard loading and API failure states,Dashboard/API environment available,TC-006,Medium,Not Run
+SC-DIR-01,Employee Directory,Render employee rows and actions,Directory with seeded records,TC-007;TC-008;TC-009,High,Not Run
+SC-DIR-02,Search,Find employees by supported searchable attributes,Directory with controlled records,TC-010;TC-011;TC-012;TC-013,Medium,Not Run
+SC-DIR-03,Filters,Filter by department and employment status,Directory with records in multiple departments and statuses,TC-014;TC-015;TC-016,Medium,Not Run
+SC-DIR-04,Pagination,Move across page boundaries and preserve result count,More than ten records available,TC-017;TC-018;TC-019,Medium,Not Run
+SC-CREATE-01,Create Employee,Create and persist a complete valid record,Unique synthetic data available,TC-020;TC-021;TC-022,High,Not Run
+SC-CREATE-02,Create Validation,Reject missing required data and invalid email,Create form/API available,TC-023;TC-024,High,Not Run
+SC-VALID-01,Validation,Enforce uniqueness,Existing synthetic record available,TC-025;TC-026,High,Not Run
+SC-VALID-02,Validation,"Enforce hire-date, status, and field-length boundaries",Create/update form/API available,TC-027;TC-028;TC-029;TC-030,High,Not Run
+SC-CREATE-03,Create Employee,Display server validation and API failure feedback,Backend reachable and test data available,TC-031;TC-032,High,Not Run
+SC-DETAIL-01,Employee Details,View employee details and handle missing profiles,Existing record and missing identifier available,TC-033;TC-035;TC-036,High,Not Run
+SC-EDIT-01,Edit Employee,"Prefill, save valid edits, and preserve existing unique fields",Existing synthetic record available,TC-034;TC-037;TC-038;TC-041,High,Not Run
+SC-EDIT-02,Edit Employee,Reject duplicate data and handle missing resource,At least two synthetic records available,TC-039;TC-040;TC-042,High,Not Run
+SC-DELETE-01,Delete Employee,Cancel or confirm deletion safely,Disposable synthetic record available,TC-043;TC-044;TC-045,High,Not Run
+SC-UX-01,UX and Errors,"Show loading, empty, feedback, and error states",Control API response/environment,TC-046;TC-047;TC-048,Medium,Not Run
+SC-RESP-01,Responsive UI,Use core pages at common viewport sizes,Responsive browser available,TC-049;TC-050,Medium,Not Run
