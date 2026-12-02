@@ -6,11 +6,11 @@ Define a traceable, repeatable manual functional test effort for StaffHub's empl
 
 ## 2. System under test (SUT)
 
-The user supplied `https://staffhub-nine.vercel.app/` and `https://github.com/AbramOnthatile/StaffHub`.
+The user supplied `https://staffhub-nine.vercel.app/`, the public source repository, and then designated the local development instance as the primary SUT.
 
-The first inspection on 2026-12-02 found only `README.md`; the backend and frontend were subsequently pushed at commit `6c807fa`. The supplied deployment URL returned Vercel `404: NOT_FOUND` during checks before and after the source push. Case design is based on published source at `6c807fa` plus the employee-management requirements supplied by the user. Whether the deployment corresponds to that source revision is unverified.
+The public source was inspected on 2026-12-02 at commit `6c807fa`, which includes the README, React/Vite frontend, and Django REST Framework/SQLite backend. The supplied deployment URL and same-origin API paths returned HTTP 404. A local development instance of commit `6c807fa` was available at `http://127.0.0.1:5173` with API base `http://127.0.0.1:8000/api`; its isolated SQLite database was empty at the end of exploratory inspection. Case design is based on the published source, observed local UI, and requirements supplied by the user. The deployed revision remains unverified.
 
-Cases are ready for a reachable non-production environment; they remain plans and all are `Not Run`.
+On 2026-12-02, 28 selected UI cases and all 20 API cases were executed against the local instance; see [Execution_Run_2026-12-02.md](../04-Test-Execution/Execution_Run_2026-12-02.md). The other 22 UI cases remain `Not Run`. Exploratory observations are separately identified in `Test_Environment.md`.
 
 ## 3. Objectives
 
@@ -41,12 +41,12 @@ Cases are ready for a reachable non-production environment; they remain plans an
 
 ## 5. Entry criteria
 
-- Owner confirms the intended source revision and whether the deployed build corresponds to it.
-- A reachable, isolated QA environment is available with permission to create and delete synthetic test records.
-- Test browser/device and API base URL are recorded.
+- Owner confirms the intended local source revision; the current local build uses commit `6c807fa`.
+- A reachable, isolated QA environment with a disposable database is available; confirm its contents before each data-changing run.
+- Target browser/device and API base URL are recorded; use standalone Edge or Chrome for formal browser certification if required.
 - Test data has unique identifiers and can be safely cleaned up.
 
-The deployed URL availability entry criterion was not met at the time of inspection.
+The local environment is available and was used for exploratory inspection. The public deployment remains unavailable and is not the primary target for this test cycle.
 
 ## 6. Exit criteria
 
@@ -66,19 +66,19 @@ Use synthetic names and reserved example email domains (for example, `example.co
 - Excel execution workbook with dropdowns, filters, formulas, and conditional formatting.
 - Empty defect log, report template, and evidence capture guide.
 - Source-informed API cases and a Postman collection for local/dev use.
-- Current test summary that explicitly reports the deployment blocker and no executed functional cases.
+- Current test summary that distinguishes local exploratory inspection from formal test-case execution.
 
 ## 9. Risks and assumptions
 
 | Risk/assumption | Impact / response |
 |---|---|
 | Deployed revision is unknown | Confirm the Vercel deployment corresponds to source commit `6c807fa` before treating source-based expectations as the deployed contract. |
-| Supplied production URL returns 404 | Feature testing cannot proceed; request a working deployment or use a controlled local build. |
+| Supplied production URL returns 404 | Deployed behavior cannot be assessed; use the confirmed local build for this cycle. |
 | API details in this pack are from commit `6c807fa`, not a verified production API | Do not treat the collection as proof of production API availability. |
-| Product requirements and source UI differ on post-create navigation | The source UI navigates to the profile after create; confirm whether that is the intended behavior. |
+| Post-create navigation requirement is unspecified | Source code navigates to the created profile; confirm the expected route with the product owner before treating it as an acceptance criterion. |
 | No user-reported smoke feedback was supplied | Keep preliminary-feedback record empty except for this fact. |
 | Destructive tests may affect employee data | Restrict them to isolated synthetic test data and verify the target before deletion. |
 
 ## 10. Current status
 
-Planning artifacts are prepared. **Functional test execution: Not Run.** The supplied deployment URL was observed returning a Vercel 404; this is recorded as an environment blocker, not as a confirmed application defect.
+Planning artifacts are prepared. **Formal functional test execution: Not Run.** Exploratory checks were performed against the local build and are documented in `Test_Environment.md`; they are not formal case results. The supplied deployment URL's Vercel 404 remains an access limitation, not a confirmed application defect.

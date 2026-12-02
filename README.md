@@ -6,12 +6,14 @@ Manual QA portfolio materials for the StaffHub employee-management application. 
 
 Inspected on 2026-12-02:
 
-- The first inspection of [`AbramOnthatile/StaffHub`](https://github.com/AbramOnthatile/StaffHub) found only a README. The backend and frontend were subsequently committed and pushed as [`6c807fa`](https://github.com/AbramOnthatile/StaffHub/commit/6c807fab448d878a4929ed5e11710d28b7c86735); the public source now exposes the React/Vite client and Django REST Framework/SQLite backend.
-- The supplied deployment URL, <https://staffhub-nine.vercel.app/>, returned Vercel `404: NOT_FOUND` during checks before and after the source push. The deployed app's features could not be functionally inspected.
-- The cases are based on source at commit `6c807fa` and the requirements supplied by the user. It remains unverified whether the failed deployment corresponds to that source revision.
-- Every planned test case is **Not Run**. No defect is asserted. The defect log starts empty.
+- The public [`AbramOnthatile/StaffHub` source](https://github.com/AbramOnthatile/StaffHub/tree/6c807fab448d878a4929ed5e11710d28b7c86735) was inspected at commit [`6c807fa`](https://github.com/AbramOnthatile/StaffHub/commit/6c807fab448d878a4929ed5e11710d28b7c86735). It includes a React/Vite client and a Django REST Framework backend using SQLite.
+- The supplied deployment URL, <https://staffhub-nine.vercel.app/>, returned Vercel `404: NOT_FOUND`; its same-origin employee-list and dashboard API paths returned HTTP 404.
+- A local development instance of source commit `6c807fa` was started at `http://127.0.0.1:5173` with its Django API at `http://127.0.0.1:8000`. Exploratory UI inspection used a freshly migrated, isolated SQLite database. One fictional employee was created for workflow inspection and then removed; the database was verified empty afterward.
+- Four genuine exploratory screenshots are saved in `06-Test-Evidence/evidence/`; they show the empty directory, empty dashboard, blank employee form, and required-field messages.
+- The test cases use the inspected source and local UI observations. The deployed Vercel revision remains unverified.
+- On 2026-12-02, 28 of 50 UI cases and all 20 API cases passed against the local build. The remaining 22 UI cases are **Not Run**. Execution used the integrated browser and a temporary direct-HTTP runner; the Postman collection was not run. Temporary employee records were removed and the database was verified empty. No defect was confirmed; the defect log remains empty.
 
-The functional and API cases are source-informed plans, not test results. Confirm a reachable, isolated test environment before execution. Do not execute data-changing API cases against production.
+See the [execution run report](./04-Test-Execution/Execution_Run_2026-12-02.md), [workbook](./04-Test-Execution/Test_Execution_Workbook.xlsx), and [test summary](./07-Test-Summary/Test_Summary_Report.md) for case-level results and limitations. Do not execute data-changing API cases against production.
 
 ## Project layout
 
@@ -35,10 +37,10 @@ StaffHub-Manual-QA/
 | [01 Test Planning](./01-Test-Planning/) | Test plan, test strategy, scope/requirements, environment and source-access record |
 | [02 Test Scenarios](./02-Test-Scenarios/Test_Scenarios.csv) | Scenario inventory and case traceability |
 | [03 Test Cases](./03-Test-Cases/test-cases.csv) | 50 detailed functional cases; structured source: [JSON](./03-Test-Cases/test-cases.json) |
-| [04 Test Execution](./04-Test-Execution/Test_Execution_Workbook.xlsx) | Excel workbook with Test Cases, Test Execution, Execution Summary sheets |
+| [04 Test Execution](./04-Test-Execution/Test_Execution_Workbook.xlsx) | Excel workbook with Test Cases, Test Execution, and Execution Summary sheets; [run report](./04-Test-Execution/Execution_Run_2026-12-02.md) |
 | [04 Preliminary Results](./04-Test-Execution/User_Reported_Preliminary_Results.md) | Separate record for user-reported smoke feedback (none supplied yet) |
 | [05 Defect Management](./05-Defect-Management/) | Empty defect log and report template |
-| [06 Test Evidence](./06-Test-Evidence/) | Evidence capture guidance and empty evidence folder |
+| [06 Test Evidence](./06-Test-Evidence/) | Evidence capture guidance and four genuine local UI screenshots |
 | [07 Test Summary](./07-Test-Summary/Test_Summary_Report.md) | Current execution status, limitations, and exit criteria |
 | [08 API Testing](./08-API-Testing/) | Source-informed API cases and a Postman collection for local/dev use only |
 
@@ -53,11 +55,11 @@ Use the API collection only after setting up the inspected local backend and con
 5. Execute the collection in order. The create request stores its returned ID for later update/delete requests.
 6. Record actual outcomes, tester, date, and evidence in the workbook. Keep unexecuted cases set to **Not Run**.
 
-The collection has not been run as part of this portfolio setup.
+The Postman collection itself was not run in the 2026-12-02 execution. API cases were exercised with a temporary direct-HTTP runner and their outcomes are in `08-API-Testing/API_Test_Cases.csv`.
 
 ## Publishing
 
-The public QA repository already exists at <https://github.com/AbramOnthatile/StaffHub-Manual-QA>. This working copy is intended for that repository. Commit and push only the QA project files; do not include StaffHub application workspace files, employee data, browser profiles, secrets, or fabricated test evidence.
+This working copy has the remote <https://github.com/AbramOnthatile/StaffHub-Manual-QA>. Review `git status`, then commit and push only the QA project files when ready; do not include StaffHub application workspace files, employee data, browser profiles, secrets, or fabricated test evidence.
 
 ## Contents by intent
 

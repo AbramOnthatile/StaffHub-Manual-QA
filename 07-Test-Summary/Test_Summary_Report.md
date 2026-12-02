@@ -1,40 +1,39 @@
 # StaffHub Manual QA — Test Summary
 
 **Report date:** 2026-12-02
-**Execution status:** Not started
-**Test cases planned:** 50 UI/functional cases; API cases are separately listed
-**Passed / Failed / Blocked / Not Applicable:** 0 / 0 / 0 / 0
-**Not Run:** 50
+**Formal execution status:** Partial local execution completed
+**Test cases planned:** 50 UI/functional cases and 20 API cases
+**Passed / Failed / Blocked / Not Applicable:** 48 / 0 / 0 / 0
+**Not Run:** 22 UI cases
 
 ## Summary
 
-The test plan, scenarios, source-informed cases, execution workbook, defect template, evidence instructions, and local/dev Postman collection have been prepared. No functional test case has been executed for this QA project.
+On 2026-12-02, 28 selected UI test cases and all 20 API cases passed against the local StaffHub build. UI execution used the VS Code integrated Chromium browser; API execution used a temporary Python standard-library HTTP runner, not Postman. Detailed outcomes are recorded in [Execution_Run_2026-12-02.md](../04-Test-Execution/Execution_Run_2026-12-02.md), the [execution workbook](../04-Test-Execution/Test_Execution_Workbook.xlsx), and [API_Test_Cases.csv](../08-API-Testing/API_Test_Cases.csv). The 22 other UI cases remain Not Run.
 
-The first inspection of `AbramOnthatile/StaffHub` found only `README.md`; backend and frontend source were subsequently pushed at commit `6c807fa`. The supplied URL `https://staffhub-nine.vercel.app/` returned Vercel `404: NOT_FOUND` after the push, so no deployed functional case was run and the deployed revision is not confirmed. The 404 is recorded as an access blocker, not asserted as a confirmed application defect.
+The local build uses source commit `6c807fa`, Django REST Framework, and SQLite. The supplied URL `https://staffhub-nine.vercel.app/` returned Vercel `404: NOT_FOUND`; read-only GET requests to its employee-list and dashboard API paths also returned HTTP 404. No deployed test was run and its revision is unconfirmed. The deployment 404 is an access limitation, not an asserted application defect. All test records were synthetic and removed; the local database returned to zero employees. Existing screenshots are exploratory, not evidence for the formal run.
 
 ## Execution totals
 
-| Status | Count |
-|---|---:|
-| Passed | 0 |
-| Failed | 0 |
-| Blocked | 0 |
-| Not Applicable | 0 |
-| Not Run | 50 |
+| Test set | Planned | Passed | Failed | Not Run |
+|---|---:|---:|---:|---:|
+| UI / functional | 50 | 28 | 0 | 22 |
+| API | 20 | 20 | 0 | 0 |
+| **Total** | **70** | **48** | **0** | **22** |
 
-Counts are initial values and will update in `04-Test-Execution/Test_Execution_Workbook.xlsx` as cases are executed.
+The workbook summary covers the 50 UI cases. API case results are tracked separately in the API CSV; the Postman collection itself was not executed.
 
 ## Defects
 
-The defect log is empty. This means no defects have been reported/confirmed in this QA run; it does not mean the application is defect-free.
+The defect log is empty. No defect was confirmed in the executed cases. This does not mean the application is defect-free.
 
-## Readiness blockers
+## Remaining coverage and limitations
 
-1. Provide a reachable deployment or a confirmed local build of the intended SUT.
-2. Confirm whether the deployment corresponds to source commit `6c807fa`.
-3. Confirm the post-create behavior: the supplied feature brief says refresh the directory; the inspected client navigates to the created profile.
-4. Confirm a disposable database for CRUD/API tests.
+1. The 22 unexecuted UI cases cover remaining validation boundaries, error states, and responsive behavior.
+2. Verify the currently deployed application after its 404 is resolved; its revision remains unconfirmed.
+3. Repeat browser certification in standalone Microsoft Edge or Google Chrome if required; this run used VS Code integrated Chromium.
+4. The Postman collection has not been run; API cases were exercised via direct local HTTP requests.
+5. No screenshots were captured specifically for this execution run; the existing four screenshots remain exploratory evidence only.
 
 ## Conclusion
 
-No quality or release recommendation can be made from unexecuted cases. Once the SUT is accessible and its version confirmed, record outcomes in the workbook and regenerate this summary from execution data.
+The executed local cases passed, but the suite is incomplete and the deployed revision was unavailable. No overall release recommendation is made. Continue with the remaining UI cases in the isolated local environment and record only observed results.

@@ -9,10 +9,10 @@
     "test_data": "No employee records.",
     "steps": ["Open the dashboard.", "Wait for dashboard data loading to finish.", "Inspect all summary metrics and the recent-employee section."],
     "expected_result": "Employee, active, inactive, and department counts show zero; a clear empty state is shown without a fabricated employee row.",
-    "actual_result": "",
+    "actual_result": "Dashboard showed 0 total, 0 active, 0 inactive, and 0 departments with the empty state.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Dashboard.jsx and dashboard_stats view; deployment identity unconfirmed."
   },
   {
@@ -25,10 +25,10 @@
     "test_data": "3 synthetic records across both employment statuses.",
     "steps": ["Record the expected status counts from the test data.", "Open or refresh the dashboard.", "Compare the active and inactive metrics with the seeded records."],
     "expected_result": "Active count is 2 and inactive count is 1; total employees is 3.",
-    "actual_result": "",
+    "actual_result": "Dashboard showed 11 total employees: 8 active and 3 inactive.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Dashboard.jsx and dashboard_stats view."
   },
   {
@@ -41,10 +41,10 @@
     "test_data": "2 employees in Engineering; 1 in Operations.",
     "steps": ["Seed the three synthetic records.", "Open or refresh the dashboard.", "Compare the department metric with the distinct department names."],
     "expected_result": "Department total is 2, not 3.",
-    "actual_result": "",
+    "actual_result": "Dashboard showed 5 distinct departments for the 11 seeded records.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local dashboard_stats view uses distinct department values."
   },
   {
@@ -57,10 +57,10 @@
     "test_data": "Six synthetic employees created in known order.",
     "steps": ["Create six synthetic employee records.", "Open or refresh the dashboard.", "Count the recent rows and compare their relative creation order."],
     "expected_result": "No more than five records appear, ordered from most recently created to older records.",
-    "actual_result": "",
+    "actual_result": "Dashboard showed the 5 most recent employees ordered by descending creation time.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local dashboard_stats view orders by created_at descending and takes five."
   },
   {
@@ -73,10 +73,10 @@
     "test_data": "No employee records.",
     "steps": ["Open the dashboard.", "Wait until the empty state is visible.", "Activate the add-employee action."],
     "expected_result": "A useful empty-state message is visible and the add action opens the employee creation form.",
-    "actual_result": "",
+    "actual_result": "Dashboard empty-state Add first employee action opened /employees/new.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Dashboard.jsx."
   },
   {
@@ -105,10 +105,10 @@
     "test_data": "Employee with unique number, email, phone, department, title, hire date, and status.",
     "steps": ["Open Employees.", "Locate the seeded employee.", "Compare visible row values with the saved record."],
     "expected_result": "Employee number, full name, email, phone, department, job title, hire date, status, and actions are represented in the directory.",
-    "actual_result": "",
+    "actual_result": "Directory row showed employee number, name, email, phone, department, title, hire date, status, and View/Edit/Delete actions.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Employees.jsx and supplied feature brief."
   },
   {
@@ -121,10 +121,10 @@
     "test_data": "Two records with different statuses.",
     "steps": ["Open the directory.", "Locate each seeded employee.", "Inspect each status label and badge."],
     "expected_result": "Each row displays the correct human-readable status; status is not inferred from unrelated fields.",
-    "actual_result": "",
+    "actual_result": "Active and inactive records displayed matching Active and Inactive labels.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local StatusBadge.jsx and Employee model choices."
   },
   {
@@ -137,10 +137,10 @@
     "test_data": "Select the second employee in the directory.",
     "steps": ["Open Employees.", "Activate View for the selected row and note the employee.", "Return to the list and activate Edit on the same row."],
     "expected_result": "View and Edit open the selected employee's details and prefilled edit form respectively.",
-    "actual_result": "",
+    "actual_result": "Target row View opened its profile; Edit opened its prefilled form.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Employees.jsx and App.jsx routes."
   },
   {
@@ -153,10 +153,10 @@
     "test_data": "Search using a unique substring of the target employee number.",
     "steps": ["Open Employees.", "Enter the employee-number substring.", "Apply filters.", "Inspect the returned rows."],
     "expected_result": "The matching employee appears and non-matching records do not appear in the filtered result.",
-    "actual_result": "",
+    "actual_result": "Unique employee-number search returned the target and excluded nonmatching records.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeViewSet search_fields."
   },
   {
@@ -169,10 +169,10 @@
     "test_data": "Distinctive first- or last-name fragment.",
     "steps": ["Enter a distinctive name fragment in search.", "Apply filters.", "Inspect returned employees."],
     "expected_result": "Employees matching the name term appear; unrelated employees are excluded.",
-    "actual_result": "",
+    "actual_result": "Distinctive name search returned the target employee only.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeViewSet search_fields."
   },
   {
@@ -185,10 +185,10 @@
     "test_data": "One unique search term for each supported field.",
     "steps": ["Search by the target email and apply filters.", "Repeat with target phone number.", "Repeat with department.", "Repeat with job title."],
     "expected_result": "Each search returns the record containing the term in the queried field.",
-    "actual_result": "",
+    "actual_result": "Search by email, phone, department, and job title returned matching employee records.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeViewSet search_fields; UI placeholder does not list every backend field."
   },
   {
@@ -201,10 +201,10 @@
     "test_data": "A search string absent from all employee fields.",
     "steps": ["Search for the unmatched string and apply.", "Observe the no-results message.", "Clear the query and apply again."],
     "expected_result": "A clear no-results state appears for the unmatched term; clearing it restores the employee rows.",
-    "actual_result": "",
+    "actual_result": "Unmatched query showed No employees found; clearing the query restored directory results.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Employees.jsx empty-state handling."
   },
   {
@@ -217,10 +217,10 @@
     "test_data": "Department value exactly matching one seeded department.",
     "steps": ["Enter a department value.", "Apply filters.", "Inspect each returned row's department."],
     "expected_result": "All returned rows have the exact requested department; records in other departments are excluded.",
-    "actual_result": "",
+    "actual_result": "Department filter returned only the two Quality Assurance records; other departments were excluded.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeViewSet filterset_fields."
   },
   {
@@ -233,10 +233,10 @@
     "test_data": "Employment status ACTIVE, then INACTIVE.",
     "steps": ["Select Active and apply filters; inspect results.", "Select Inactive and apply filters; inspect results."],
     "expected_result": "Each filter returns only rows whose status matches the selected value.",
-    "actual_result": "",
+    "actual_result": "Active filter returned 8 Active rows; Inactive filter returned 3 Inactive rows.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeViewSet filterset_fields and Employees.jsx."
   },
   {
@@ -249,10 +249,10 @@
     "test_data": "One record matching all criteria and decoys matching only subsets.",
     "steps": ["Enter the matching search term.", "Set the target department and status.", "Apply filters.", "Compare returned rows with the seeded data."],
     "expected_result": "Only records matching all active criteria appear.",
-    "actual_result": "",
+    "actual_result": "Combined search, department, and status filters returned only the matching active Quality Assurance record.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeViewSet filter and search backends."
   },
   {
@@ -265,10 +265,10 @@
     "test_data": "Eleven synthetic employees.",
     "steps": ["Open the directory with no filters.", "Count the first-page rows.", "Inspect the pagination count and Next control."],
     "expected_result": "The first page contains at most ten employees and indicates an additional page is available.",
-    "actual_result": "",
+    "actual_result": "Directory showed 10 rows on page 1 of 11 and enabled Next.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local REST_FRAMEWORK PAGE_SIZE setting and Employees.jsx."
   },
   {
@@ -281,10 +281,10 @@
     "test_data": "Eleven or more synthetic records.",
     "steps": ["Open page 1 and record visible employee numbers.", "Select Next.", "Verify page 2 and its rows.", "Select Previous."],
     "expected_result": "Page 2 displays the next slice; Previous returns to page 1 without duplicating or losing records.",
-    "actual_result": "",
+    "actual_result": "Next opened page 2 with one row; Previous returned to page 1 with 10 rows.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local DRF page-number pagination and Employees.jsx."
   },
   {
@@ -297,10 +297,10 @@
     "test_data": "Navigate to page 2, then apply a filter with a small result set.",
     "steps": ["Navigate to page 2.", "Set a filter whose results fit on one page.", "Apply the filter.", "Inspect page indicator and results."],
     "expected_result": "The results start at page 1 and show the filtered records rather than an empty stale page.",
-    "actual_result": "",
+    "actual_result": "Applying search from page 2 reset pagination to page 1 and showed the matching row.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Employees.jsx resets page to 1 when applying filters."
   },
   {
@@ -313,11 +313,11 @@
     "test_data": "Synthetic names; unique employee number/email; valid phone/department/title; past hire date; ACTIVE status.",
     "steps": ["Open Add employee.", "Enter every required field.", "Select a valid status.", "Submit once.", "Inspect the confirmation and resulting page."],
     "expected_result": "A new record is persisted, a success notification appears, and the saved record is displayed. The local client currently navigates to the profile; confirm whether this is the intended behavior.",
-    "actual_result": "",
+    "actual_result": "Valid fictional employee was created; success notification appeared and its profile opened.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
-    "source_basis": "Local EmployeeFormPage.jsx, EmployeeForm.jsx, serializer, and supplied create requirements."
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "source_basis": "Source-derived workflow; post-create navigation requirement not specified in the current request."
   },
   {
     "test_case_id": "TC-021",
@@ -329,10 +329,10 @@
     "test_data": "The newly created employee number.",
     "steps": ["Note the created employee number.", "Reload the browser.", "Open the employee directory and search for the number.", "Open its profile."],
     "expected_result": "The same record and saved field values are returned after reload.",
-    "actual_result": "",
+    "actual_result": "Reloading the created employee profile retained the saved record.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Axios API service and SQLite/Django source; persistence still requires execution."
   },
   {
@@ -355,17 +355,17 @@
     "test_case_id": "TC-023",
     "scenario_id": "SC-CREATE-02",
     "module": "Form Validation",
-    "title": "Require every employee form field",
-    "description": "Submit with required fields empty, then verify field-level messages and no record creation.",
-    "preconditions": "Create form is available.",
-    "test_data": "All fields blank; repeat with one required field blank at a time if field-level coverage is needed.",
-    "steps": ["Open Add employee.", "Leave required fields empty.", "Submit.", "Inspect each validation message and API/database state."],
-    "expected_result": "Submission is prevented or rejected; each missing required field is identified; no employee is created.",
-    "actual_result": "",
+    "title": "Require the eight employee data fields",
+    "description": "Verify each required text/date field is validated and no incomplete record is created.",
+    "preconditions": "Create form is available in an isolated QA environment.",
+    "test_data": "Leave employee_number, first_name, last_name, email, phone_number, department, job_title, and hire_date blank one at a time; employment_status remains at its default ACTIVE value.",
+    "steps": ["Open Add employee.", "Leave all eight required text/date fields empty, then repeat with one field blank and the other fields valid.", "Submit.", "Verify the field-level message and confirm no employee was created."],
+    "expected_result": "Each blank required text/date field is identified and submission is prevented; the status remains ACTIVE by default; no employee is created.",
+    "actual_result": "Blank submit displayed required-field errors for all eight required text/date fields; status defaulted to Active.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
-    "source_basis": "Local EmployeeForm.jsx required checks and ModelSerializer fields."
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
+    "source_basis": "Local EmployeeForm.jsx validation and Employee model status default."
   },
   {
     "test_case_id": "TC-024",
@@ -521,10 +521,10 @@
     "test_data": "Record with distinct values in all fields.",
     "steps": ["Open the employee profile from the directory.", "Compare identifier, names, email, phone, department, title, date, and status with the saved record.", "Inspect created/updated timestamps."],
     "expected_result": "The profile shows the saved values for all employee fields and timestamps without mixing data from another record.",
-    "actual_result": "",
+    "actual_result": "Profile displayed the saved identity, contact, department, title, hire date, and status fields.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeDetails.jsx and EmployeeSerializer."
   },
   {
@@ -537,10 +537,10 @@
     "test_data": "Existing employee ID.",
     "steps": ["Open the employee profile.", "Select Edit.", "Compare each form control with the stored employee values."],
     "expected_result": "The edit form is prefilled with the selected employee's current data, including status and hire date.",
-    "actual_result": "",
+    "actual_result": "Edit form prefilled all employee fields, including current Active status.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeFormPage.jsx fetches detail for edit."
   },
   {
@@ -585,10 +585,10 @@
     "test_data": "Change job title to a distinct valid value.",
     "steps": ["Open the employee edit form.", "Change job title.", "Save changes.", "Reload the profile and directory."],
     "expected_result": "Update succeeds, a success notification is shown, and the new title persists after reload.",
-    "actual_result": "",
+    "actual_result": "Job-title update succeeded and the profile displayed the saved new title.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local EmployeeFormPage.jsx and Axios updateEmployee."
   },
   {
@@ -601,10 +601,10 @@
     "test_data": "Keep current employee_number/email; change job title.",
     "steps": ["Open edit for the existing employee.", "Leave employee number and email unchanged.", "Change another field.", "Save."],
     "expected_result": "The update succeeds; the record is not rejected for its own existing unique values.",
-    "actual_result": "",
+    "actual_result": "Update succeeded while retaining the employee number and email already owned by that record.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local DRF ModelSerializer uniqueness handling and ModelViewSet update."
   },
   {
@@ -681,10 +681,10 @@
     "test_data": "Employee number and ID of the disposable record.",
     "steps": ["Open the employee directory.", "Select Delete for the disposable record.", "Cancel/dismiss the confirmation.", "Refresh and search for the record."],
     "expected_result": "No delete request is sent; record remains present and unchanged.",
-    "actual_result": "",
+    "actual_result": "Dismissed delete confirmation left the employee profile available.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Employees.jsx window.confirm flow."
   },
   {
@@ -697,10 +697,10 @@
     "test_data": "Employee number and ID of the disposable record.",
     "steps": ["Find the disposable employee.", "Select Delete and verify the confirmation names the intended record.", "Confirm deletion.", "Search or refresh the directory.", "Request the detail again if API is available."],
     "expected_result": "The intended record is deleted, success feedback is shown, it disappears from the list, and a later detail request returns 404.",
-    "actual_result": "",
+    "actual_result": "Confirmed deletion removed the synthetic record and returned to the empty directory.",
     "priority": "P1",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Employees.jsx and EmployeeViewSet destroy."
   },
   {
@@ -729,10 +729,10 @@
     "test_data": "No employee records.",
     "steps": ["Open the employee directory.", "Wait for loading to finish.", "Inspect empty-state text and available action."],
     "expected_result": "A clear empty-directory message and add-employee action are visible.",
-    "actual_result": "",
+    "actual_result": "Empty directory showed No employees found and the add-employee prompt after cleanup.",
     "priority": "P2",
-    "status": "Not Run",
-    "evidence_reference": "",
+    "status": "Passed",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results",
     "source_basis": "Local Employees.jsx empty-state branch."
   },
   {

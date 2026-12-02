@@ -1,6 +1,15 @@
 # Test Evidence Guide
 
-This evidence area starts empty. No screenshots, request/response captures, or test results have been fabricated.
+This folder contains genuine UI screenshots captured from the local StaffHub build on 2026-12-02. They are exploratory interface evidence only; they do not represent formal test-case passes. No employee data is visible in these captures. Formal execution outcomes are recorded separately in [Execution_Run_2026-12-02.md](../04-Test-Execution/Execution_Run_2026-12-02.md); no screenshots were captured specifically for that run.
+
+## Captured screenshots
+
+| File | What it shows |
+|---|---|
+| `evidence/StaffHub_Employees_Empty_2026-12-02.png` | Empty employee directory, search/filter controls, and Add employee actions. |
+| `evidence/StaffHub_Dashboard_Empty_2026-12-02.png` | Dashboard zero totals and empty/recent-employee states. |
+| `evidence/StaffHub_Create_Employee_Form_2026-12-02.png` | Blank create form and default Active status. |
+| `evidence/StaffHub_Create_Required_Validation_2026-12-02.png` | Eight required-field messages after a blank create-form submission; no record was submitted. |
 
 ## Capture genuine evidence
 
@@ -16,10 +25,10 @@ For each executed case, capture only what is needed to show the actual result:
 
 ## Naming convention
 
-`<TC-ID>_<short-description>_<YYYY-MM-DD>_<sequence>.png`
+For formal cases: `<TC-ID>_<short-description>_<YYYY-MM-DD>_<sequence>.png`.
 
-For example, use the naming pattern only when a real capture exists; this guide contains no example screenshot.
+For exploratory snapshots: `StaffHub_<screen>_<state>_<YYYY-MM-DD>.png`.
 
 ## Storage
 
-Place approved captures under `06-Test-Evidence/evidence/`. The directory contains only a `.gitkeep` placeholder until real, sanitized evidence is captured.
+Place approved captures under `06-Test-Evidence/evidence/`. Keep exploratory screenshots clearly distinguished from formal test-case evidence. Link evidence to a case only after executing that case's complete steps.
