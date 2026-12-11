@@ -1,6 +1,6 @@
 # Test Evidence Guide
 
-This folder contains genuine evidence captured from the local StaffHub build on 2026-12-02: four exploratory screenshots, seven supplemental screenshots captured after the initial run, 22 screenshots captured during the continuation run, and two additional TC-050 dashboard screenshots captured during its follow-up verification. The employee data shown is synthetic. The initial-run supplemental captures illustrate selected states but are not contemporaneous proof of every original test step. Continuation and follow-up captures are linked to executed cases, including the failed mobile-layout case. API request and response evidence is in [API_Supplemental_Results_2026-12-02.json](./evidence/API_Supplemental_Results_2026-12-02.json). See the [initial run report](../04-Test-Execution/Execution_Run_2026-12-02.md) and [continuation report](../04-Test-Execution/Execution_Run_2026-12-02_Continuation.md).
+This guide indexes evidence captured from the local StaffHub build on 2026-12-02: four exploratory screenshots, seven supplemental screenshots captured after the initial run, 22 screenshots captured during the continuation run, and two additional TC-050 dashboard screenshots captured during follow-up verification. The employee data shown is synthetic. Initial-run supplemental captures illustrate selected states but are not contemporaneous proof of every original test step. Continuation and follow-up captures are linked to executed cases, including the failed mobile-layout case. API request and response evidence is stored separately in [API_Supplemental_Results_2026-12-02.json](../05-API-Testing/evidence/API_Supplemental_Results_2026-12-02.json). See the [initial run report](./Execution_Run_2026-12-02.md) and [continuation report](./Execution_Run_2026-12-02_Continuation.md).
 
 ## Continuation-run screenshots
 
@@ -76,4 +76,4 @@ For exploratory snapshots: `StaffHub_<screen>_<state>_<YYYY-MM-DD>.png`.
 
 ## Storage
 
-Place approved captures under `06-Test-Evidence/evidence/`. Keep exploratory screenshots clearly distinguished from formal test-case evidence. Link evidence to a case only after executing that case's complete steps.
+Place approved UI captures under `07-Test-Results/evidence/`. Keep exploratory screenshots clearly distinguished from formal test-case evidence. API request/response evidence belongs in `05-API-Testing/evidence/`. Link evidence to a case only after executing that case's complete steps.

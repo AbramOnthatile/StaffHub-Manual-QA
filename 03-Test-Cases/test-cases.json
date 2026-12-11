@@ -16,7 +16,7 @@
     "actual_result": "Dashboard showed 0 total, 0 active, 0 inactive, and 0 departments with the empty state.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-001_Dashboard-Empty_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 07-Test-Results/evidence/TC-001_Dashboard-Empty_2026-12-02_1.png",
     "source_basis": "Local Dashboard.jsx and dashboard_stats view; deployment identity unconfirmed."
   },
   {
@@ -116,7 +116,7 @@
     "actual_result": "Aborted dashboard requests displayed a connection error without false zero totals; delayed response displayed the loading message until completion.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-006_Dashboard-API-Failure_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-006_Dashboard-Loading_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-006_Dashboard-API-Failure_2026-12-02_1.png; 07-Test-Results/evidence/TC-006_Dashboard-Loading_2026-12-02_1.png",
     "source_basis": "Local Dashboard.jsx and getApiErrorMessage service."
   },
   {
@@ -402,7 +402,7 @@
     "actual_result": "Valid fictional employee was created; success notification appeared and its profile opened.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-020_Create-Employee-Success_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 07-Test-Results/evidence/TC-020_Create-Employee-Success_2026-12-02_1.png",
     "source_basis": "Source-derived workflow; post-create navigation requirement not specified in the current request."
   },
   {
@@ -423,7 +423,7 @@
     "actual_result": "Reloading the created employee profile retained the saved record.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-021_Persist-After-Reload_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 07-Test-Results/evidence/TC-021_Persist-After-Reload_2026-12-02_1.png",
     "source_basis": "Local Axios API service and SQLite/Django source; persistence still requires execution."
   },
   {
@@ -444,7 +444,7 @@
     "actual_result": "Created QA-MORE-001 with Inactive status; profile displayed the Inactive badge.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-022_Employee-Inactive-Today-Hire-Date_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-022_Employee-Inactive-Today-Hire-Date_2026-12-02_1.png",
     "source_basis": "Local Employee model choices and EmployeeForm.jsx."
   },
   {
@@ -465,7 +465,7 @@
     "actual_result": "Blank submit displayed required-field errors for all eight required text/date fields; status defaulted to Active.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-023_Required-Field-Validation_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 07-Test-Results/evidence/TC-023_Required-Field-Validation_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx validation and Employee model status default."
   },
   {
@@ -486,7 +486,7 @@
     "actual_result": "Malformed email not-an-email was rejected with ?Enter a valid email address.?; no employee was created.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-024_Invalid-Email_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-024_Invalid-Email_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx email check and Django EmailField."
   },
   {
@@ -507,7 +507,7 @@
     "actual_result": "Duplicate employee number returned HTTP 400; the form displayed an employee-number-specific message and retained entered values.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-025_Duplicate-Employee-Number_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-025_Duplicate-Employee-Number_2026-12-02_1.png",
     "source_basis": "Local Employee model unique constraint and DRF ModelSerializer."
   },
   {
@@ -528,7 +528,7 @@
     "actual_result": "Duplicate email returned HTTP 400; the form displayed an email-specific message and retained entered values.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-026_Duplicate-Email_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-026_Duplicate-Email_2026-12-02_1.png",
     "source_basis": "Local Employee model unique constraint and DRF ModelSerializer."
   },
   {
@@ -549,7 +549,7 @@
     "actual_result": "Tomorrow?s hire date (2026-12-03) was rejected with ?Hire date cannot be in the future.?; no employee was created.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-027_Future-Hire-Date_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-027_Future-Hire-Date_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx max date and serializer validate_hire_date."
   },
   {
@@ -570,7 +570,7 @@
     "actual_result": "Today?s hire date (2026-12-02) was accepted and displayed on the saved employee profile.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-022_Employee-Inactive-Today-Hire-Date_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-022_Employee-Inactive-Today-Hire-Date_2026-12-02_1.png",
     "source_basis": "Local form and serializer compare date with current local date."
   },
   {
@@ -591,7 +591,7 @@
     "actual_result": "POST with unsupported status SUSPENDED returned HTTP 400 with an employment_status error; no record was persisted.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 05-API-Testing/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local Employee.EmploymentStatus choices and serializer."
   },
   {
@@ -612,7 +612,7 @@
     "actual_result": "A 20-character employee number was accepted (HTTP 201); a 21-character value was rejected (HTTP 400, employee_number). The temporary accepted record was deleted and its detail returned 404.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 05-API-Testing/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local Employee model field max_length declarations; exact client behavior unverified."
   },
   {
@@ -632,7 +632,7 @@
     "actual_result": "Duplicate-number response displayed an overall request alert and a field-specific employee-number message; the create form remained available for correction.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-025_Duplicate-Employee-Number_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-025_Duplicate-Employee-Number_2026-12-02_1.png",
     "source_basis": "Local EmployeeForm.jsx apiErrorsToFormErrors and serializer."
   },
   {
@@ -653,7 +653,7 @@
     "actual_result": "A locally aborted create request showed ?Could not connect to StaffHub. Check that the backend is running.? The form remained open without success feedback.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-032_Create-API-Failure_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-032_Create-API-Failure_2026-12-02_1.png",
     "source_basis": "Local getApiErrorMessage and EmployeeForm.jsx."
   },
   {
@@ -693,7 +693,7 @@
     "actual_result": "Edit form prefilled all employee fields, including current Active status.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-034_Edit-Form-Prefilled_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 07-Test-Results/evidence/TC-034_Edit-Form-Prefilled_2026-12-02_1.png",
     "source_basis": "Local EmployeeFormPage.jsx fetches detail for edit."
   },
   {
@@ -713,7 +713,7 @@
     "actual_result": "Request for employee ID 999999 returned HTTP 404; the UI displayed ?No Employee matches the given query.?",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-035_Missing-Employee_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-035_Missing-Employee_2026-12-02_1.png",
     "source_basis": "Local DRF ModelViewSet 404 behavior; local detail page generic error handling."
   },
   {
@@ -733,7 +733,7 @@
     "actual_result": "The Directory link returned from the employee profile to /employees, where the synthetic employee row was visible.",
     "priority": "P3",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-036_Return-To-Directory_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-036_Return-To-Directory_2026-12-02_1.png",
     "source_basis": "Local EmployeeDetails.jsx route link."
   },
   {
@@ -796,7 +796,7 @@
     "actual_result": "Duplicate email and employee-number updates each returned HTTP 400 with field-specific UI messages. API read-backs confirmed both records retained their original employee numbers, emails, and job titles.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-039_Duplicate-Email-On-Edit_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-039_Duplicate-Number-On-Edit_2026-12-02_1.png; 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-039_Duplicate-Email-On-Edit_2026-12-02_1.png; 07-Test-Results/evidence/TC-039_Duplicate-Number-On-Edit_2026-12-02_1.png; 05-API-Testing/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local unique model fields and serializer."
   },
   {
@@ -817,7 +817,7 @@
     "actual_result": "Edit form rejected tomorrow?s hire date with ?Hire date cannot be in the future.? API read-back confirmed the saved date remained 2026-12-02.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-040_Future-Hire-Date-Edit_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-040_Future-Hire-Date-Edit_2026-12-02_1.png",
     "source_basis": "Local serializer validate_hire_date."
   },
   {
@@ -838,7 +838,7 @@
     "actual_result": "PATCH changed only the job title (HTTP 200); read-back confirmed omitted fields remained unchanged. The synthetic record?s original title was restored.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 05-API-Testing/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local ModelViewSet supports PATCH."
   },
   {
@@ -858,7 +858,7 @@
     "actual_result": "PUT and PATCH to missing employee ID 999998 each returned HTTP 404; neither request created a record.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/API_Supplemental_Results_2026-12-02.json",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 05-API-Testing/evidence/API_Supplemental_Results_2026-12-02.json",
     "source_basis": "Local DRF ModelViewSet detail behavior."
   },
   {
@@ -901,7 +901,7 @@
     "actual_result": "Confirmed deletion removed the synthetic record and returned to the empty directory.",
     "priority": "P1",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-044_Delete-Confirmed_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 07-Test-Results/evidence/TC-044_Delete-Confirmed_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx and EmployeeViewSet destroy."
   },
   {
@@ -922,7 +922,7 @@
     "actual_result": "Profile deletion confirmation named the intended synthetic employee; confirmation returned to the directory with success feedback, and the deleted record?s API detail returned 404.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-045_Profile-Delete-Directory_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-045_Profile-Delete-Directory_2026-12-02_1.png",
     "source_basis": "Local EmployeeDetails.jsx delete handler."
   },
   {
@@ -942,7 +942,7 @@
     "actual_result": "Empty directory showed No employees found and the add-employee prompt after cleanup.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 06-Test-Evidence/evidence/TC-046_Empty-Directory_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02.md#ui-test-results; supplemental capture: 07-Test-Results/evidence/TC-046_Empty-Directory_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx empty-state branch."
   },
   {
@@ -962,7 +962,7 @@
     "actual_result": "With the employee-list response delayed by 2.5 seconds, ?Loading employees...? was visible before the response completed.",
     "priority": "P3",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-047_Directory-Loading-State_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-047_Directory-Loading-State_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx loading state."
   },
   {
@@ -982,7 +982,7 @@
     "actual_result": "An aborted employee-list request displayed ?Could not connect to StaffHub. Check that the backend is running.? The page did not show the empty-directory state.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-048_Directory-API-Failure_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-048_Directory-API-Failure_2026-12-02_1.png",
     "source_basis": "Local Employees.jsx and getApiErrorMessage."
   },
   {
@@ -1003,7 +1003,7 @@
     "actual_result": "At 390 ? 844, the 250-pixel sidebar left a narrow main area. Dashboard headings, directory controls, form fields, and profile content were clipped beyond the viewport; the page did not provide horizontal scrolling to reach them. DEF-001 recorded.",
     "priority": "P2",
     "status": "Failed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-049_Mobile-Dashboard_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-049_Mobile-Directory_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-049_Mobile-Create-Form_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-049_Mobile-Profile_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-049_Mobile-Dashboard_2026-12-02_1.png; 07-Test-Results/evidence/TC-049_Mobile-Directory_2026-12-02_1.png; 07-Test-Results/evidence/TC-049_Mobile-Create-Form_2026-12-02_1.png; 07-Test-Results/evidence/TC-049_Mobile-Profile_2026-12-02_1.png",
     "source_basis": "Local styles.css responsive media queries; deployed UI unavailable."
   },
   {
@@ -1024,7 +1024,7 @@
     "actual_result": "At 768 x 1024, dashboard metric labels and values were visible with no page-level horizontal overflow. The recent table was contained in a 464px parent with overflow-x:auto (680px content); scrolling exposed the employee action. Directory search/filter and Add/View/Edit/Delete controls were visible; its 950px table used contained scrolling. At 1366 x 768, dashboard metrics, employee row, navigation, and directory action controls remained visible with no page-level horizontal overflow; the table fit. Single-record pagination showed Page 1 with Previous/Next disabled.",
     "priority": "P2",
     "status": "Passed",
-    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 06-Test-Evidence/evidence/TC-050_Tablet-Dashboard_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-050_Tablet-Directory_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-050_Desktop-Dashboard_2026-12-02_1.png; 06-Test-Evidence/evidence/TC-050_Desktop-Directory_2026-12-02_1.png",
+    "evidence_reference": "Execution_Run_2026-12-02_Continuation.md#continued-run-results; execution evidence: 07-Test-Results/evidence/TC-050_Tablet-Dashboard_2026-12-02_1.png; 07-Test-Results/evidence/TC-050_Tablet-Directory_2026-12-02_1.png; 07-Test-Results/evidence/TC-050_Desktop-Dashboard_2026-12-02_1.png; 07-Test-Results/evidence/TC-050_Desktop-Directory_2026-12-02_1.png",
     "source_basis": "Local styles.css and table-responsive wrapper; deployed UI unavailable."
   }
 ]

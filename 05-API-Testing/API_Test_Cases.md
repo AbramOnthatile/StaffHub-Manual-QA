@@ -31,7 +31,7 @@ The source API uses `http://127.0.0.1:8000/api`; list responses are paginated (1
 | API-019 | DELETE `/employees/{missing-id}/` | Delete missing employee | 404 | Passed |
 | API-020 | GET `/dashboard/stats/` | Read dashboard aggregation | 200; counts match seeded records and recent list has at most five | Passed |
 
-Detailed preconditions, test data, steps, expected and actual results, priority, and status are in [API_Test_Cases.csv](./API_Test_Cases.csv). Run details are in [Execution_Run_2026-12-02.md](../04-Test-Execution/Execution_Run_2026-12-02.md).
+Detailed preconditions, test data, steps, expected and actual results, priority, and status are in [API_Test_Cases.csv](./API_Test_Cases.csv). Run details are in [Execution_Run_2026-12-02.md](../07-Test-Results/Execution_Run_2026-12-02.md).
 
 ## Postman usage
 

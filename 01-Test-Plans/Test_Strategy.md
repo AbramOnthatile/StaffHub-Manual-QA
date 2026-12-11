@@ -35,7 +35,7 @@ Do not execute the Postman collection against production; its create/update/dele
 
 ## Coverage and traceability
 
-`02-Test-Scenarios/Test_Scenarios.csv` maps scenario IDs to `03-Test-Cases/test-cases.csv`. The workbook is the execution source of record. API cases have separate `API-###` IDs and are documented under `08-API-Testing`.
+`02-Manual-Testing/Test_Scenarios.csv` maps scenario IDs to `03-Test-Cases/test-cases.csv`. The workbook is the execution source of record. API cases have separate `API-###` IDs and are documented under `05-API-Testing`.
 
 ## Status definitions
 

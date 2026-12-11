@@ -10,7 +10,7 @@
 - **API method:** Temporary Python standard-library HTTP runner; Postman collection not executed
 - **Test data:** Fictional records created for this run only and removed after testing
 - **Production:** Not tested; supplied Vercel URL returned `404: NOT_FOUND`
-- **Evidence:** Supplemental screenshots were captured after the recorded execution to illustrate UI states associated with seven of the 28 passed UI cases. They are not contemporaneous proof of every test step and do not add to the execution count. The four earlier exploratory screenshots remain separate; see the [evidence guide](../06-Test-Evidence/README.md).
+- **Evidence:** Supplemental screenshots were captured after the recorded execution to illustrate UI states associated with seven of the 28 passed UI cases. They are not contemporaneous proof of every test step and do not add to the execution count. The four earlier exploratory screenshots remain separate; see the [evidence guide](../07-Test-Results/Evidence_Guide.md).
 - **Run segment:** This file records the initial execution snapshot only. The same-day continuation, including final case statuses, mobile viewport failure, and additional evidence, is in [Execution_Run_2026-12-02_Continuation.md](./Execution_Run_2026-12-02_Continuation.md).
 
 ## Results
@@ -64,13 +64,13 @@ At the end of this initial segment, the other UI cases remained **Not Run**. The
 
 | Case | Screenshot | Captured state |
 |---|---|---|
-| TC-001 | [Dashboard empty state](../06-Test-Evidence/evidence/TC-001_Dashboard-Empty_2026-12-02_1.png) | Zero totals and dashboard empty state. |
-| TC-020 | [Create success](../06-Test-Evidence/evidence/TC-020_Create-Employee-Success_2026-12-02_1.png) | Fictional employee profile and create-success notification. |
-| TC-021 | [Persistence after reload](../06-Test-Evidence/evidence/TC-021_Persist-After-Reload_2026-12-02_1.png) | Fictional employee profile displayed after reload. |
-| TC-023 | [Required-field validation](../06-Test-Evidence/evidence/TC-023_Required-Field-Validation_2026-12-02_1.png) | Eight required-field messages after blank submission. |
-| TC-034 | [Prefilled edit form](../06-Test-Evidence/evidence/TC-034_Edit-Form-Prefilled_2026-12-02_1.png) | Existing fictional employee values prefilled for editing. |
-| TC-044 | [Delete confirmation result](../06-Test-Evidence/evidence/TC-044_Delete-Confirmed_2026-12-02_1.png) | Empty directory and delete-success notification after deletion. |
-| TC-046 | [Empty directory](../06-Test-Evidence/evidence/TC-046_Empty-Directory_2026-12-02_1.png) | Empty-directory message and add-employee action. |
+| TC-001 | [Dashboard empty state](../07-Test-Results/evidence/TC-001_Dashboard-Empty_2026-12-02_1.png) | Zero totals and dashboard empty state. |
+| TC-020 | [Create success](../07-Test-Results/evidence/TC-020_Create-Employee-Success_2026-12-02_1.png) | Fictional employee profile and create-success notification. |
+| TC-021 | [Persistence after reload](../07-Test-Results/evidence/TC-021_Persist-After-Reload_2026-12-02_1.png) | Fictional employee profile displayed after reload. |
+| TC-023 | [Required-field validation](../07-Test-Results/evidence/TC-023_Required-Field-Validation_2026-12-02_1.png) | Eight required-field messages after blank submission. |
+| TC-034 | [Prefilled edit form](../07-Test-Results/evidence/TC-034_Edit-Form-Prefilled_2026-12-02_1.png) | Existing fictional employee values prefilled for editing. |
+| TC-044 | [Delete confirmation result](../07-Test-Results/evidence/TC-044_Delete-Confirmed_2026-12-02_1.png) | Empty directory and delete-success notification after deletion. |
+| TC-046 | [Empty directory](../07-Test-Results/evidence/TC-046_Empty-Directory_2026-12-02_1.png) | Empty-directory message and add-employee action. |
 
 ## API test results
 

@@ -10,7 +10,7 @@ The user supplied `https://staffhub-nine.vercel.app/`, the public source reposit
 
 The public source was inspected on 2026-12-02 at commit `6c807fa`, which includes the README, React/Vite frontend, and Django REST Framework/SQLite backend. The supplied deployment URL and same-origin API paths returned HTTP 404. A local development instance of commit `6c807fa` was available at `http://127.0.0.1:5173` with API base `http://127.0.0.1:8000/api`; its isolated SQLite database was empty at the end of exploratory inspection. Case design is based on the published source, observed local UI, and requirements supplied by the user. The deployed revision remains unverified.
 
-On 2026-12-02, all 50 UI cases and all 20 API cases were executed against the local instance. Forty-nine UI cases and all API cases passed; TC-049 failed on mobile layout clipping. See the [initial execution report](../04-Test-Execution/Execution_Run_2026-12-02.md) and [continuation report](../04-Test-Execution/Execution_Run_2026-12-02_Continuation.md). No cases remain `Not Run`. Exploratory observations are separately identified in `Test_Environment.md`.
+On 2026-12-02, all 50 UI cases and all 20 API cases were executed against the local instance. Forty-nine UI cases and all API cases passed; TC-049 failed on mobile layout clipping. See the [initial execution report](../07-Test-Results/Execution_Run_2026-12-02.md) and [continuation report](../07-Test-Results/Execution_Run_2026-12-02_Continuation.md). No cases remain `Not Run`. Exploratory observations are separately identified in `Test_Environment.md`.
 
 ## 3. Objectives
 
@@ -81,4 +81,4 @@ Use synthetic names and reserved example email domains (for example, `example.co
 
 ## 10. Current status
 
-Planning artifacts are prepared. **Formal functional test execution: Not Run.** Exploratory checks were performed against the local build and are documented in `Test_Environment.md`; they are not formal case results. The supplied deployment URL's Vercel 404 remains an access limitation, not a confirmed application defect.
+Planning artifacts are prepared. Formal local execution was recorded on 2026-12-02: 49 of 50 UI cases passed, TC-049 failed, and all 20 API cases passed. See the [initial run](../07-Test-Results/Execution_Run_2026-12-02.md), [continuation report](../07-Test-Results/Execution_Run_2026-12-02_Continuation.md), and [final summary](../08-Final-QA-Project/Test_Summary_Report.md). The earlier exploratory checks are documented in `Test_Environment.md` and remain distinct from formal case results. The supplied deployment URL's Vercel 404 remains an access limitation, not a confirmed application defect.
